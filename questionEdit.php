@@ -11,7 +11,16 @@
         <form action="write.php" method="post">
           <div class="form-group">
             <label>質問を編集する</label><br>
-            <textarea name="body" class="form-control" rows="5"></textarea>
+            <textarea name="body" class="form-control" rows="5">
+                <?php
+                $db = Connect();
+                /*
+                $dsn = 'mysql:host=localhost;dbname=ideastock;charset=utf8';
+                $user = 'root';
+                $pass = 'pass';*/
+
+                ?>
+                </textarea>
           </div>
           <div class="form-group">
           <input type="submit" class="btn btn-primary" value="編集">
