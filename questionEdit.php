@@ -14,6 +14,7 @@
             <textarea name="body" class="form-control" rows="5">
                 <?php
                 $db = Connect();//関数が届くまではエラーのままでOK
+                $db = getQuestionById();
                 /*
                 $dsn = 'mysql:host=localhost;dbname=ideastock;charset=utf8';
                 $user = 'root';
