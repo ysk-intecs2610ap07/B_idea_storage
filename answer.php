@@ -9,6 +9,24 @@
 <body>
     <main>
         <!-- ここにメインコンテンツ（このコメントは消してください。） -->
+
+        <form action="detail.php" method="post">
+          <div class="form-group">
+            <label>回答</label>
+            <input type="text" name="answer" class="form-control">
+          </div>
+          
+          <input type="submit" class="btn btn-primary" value="登録">
+        </form>
+        <hr>
+<?php
+include 'addAnswer';
+addAnswer (userId , questionid , answer);
+
+?>
+
+
+
     </main>
 </body>
 </html>
