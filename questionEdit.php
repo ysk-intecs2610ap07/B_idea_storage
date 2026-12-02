@@ -13,7 +13,7 @@
             <label>質問を編集する</label><br>
             <textarea name="body" class="form-control" rows="5">
                 <?php
-                $db = Connect();
+                $db = Connect();//関数が届くまではエラーのままでOK
                 /*
                 $dsn = 'mysql:host=localhost;dbname=ideastock;charset=utf8';
                 $user = 'root';
