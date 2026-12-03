@@ -74,6 +74,7 @@
             $stmt->bindParam(':name', $viewName, PDO::PARAM_STR);
             // クエリの実行
             return $stmt->execute();
+            
         } catch (PDOException $e) {
             return false;
         }
