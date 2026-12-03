@@ -8,24 +8,24 @@
 </head>
 <body>
     <main>
-        <form action="write.php" method="post">
+        <form action="questionEditWrite.php" method="post">
           <div class="form-group">
             <label>質問を編集する</label><br>
             <textarea name="body" class="form-control" rows="5">
                 <?php
-                $db = Connect();//関数が届くまではエラーのままでOK
-                $db = getQuestionById();
+                // $db = Connect();//関数が届くまではエラーのままでOK
+                // $db = getQuestionById();
                 /*
                 $dsn = 'mysql:host=localhost;dbname=ideastock;charset=utf8';
                 $user = 'root';
                 $pass = 'pass';*/
-
                 ?>
                 </textarea>
           </div>
           <div class="form-group">
           <input type="submit" class="btn btn-primary" value="編集">
           <input type="submit" class="btn btn-primary" value="戻る">
+          </div>
         </form>
         <hr>
         
