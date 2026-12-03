@@ -130,9 +130,33 @@
     // function deleteQuestion($questionId) {
     // }
 
-    // 質問IDに紐づく質問情報を取得する
-    // function getQuestionById($questionId) {
-    // }
+    function getAnswersByQuestionId($questionId) {
+        try {
+            // DBに接続
+            $db = Connect();
+            // プリペアドステートメントを作成
+            $stmt = $db->prepare(
+                "SELECT answer.id, answer.questionId, answer.userId, user.name, answer.answer, answer.date
+                 FROM answer
+                 INNER JOIN user ON answer.userId = user.id
+                 WHERE answer.questionId = :questionId AND answer.deleteFlg = 0
+                 ORDER BY answer.date DESC, answer.id ASC"
+            );
+            // パラメータを割り当て
+            $stmt->bindParam(':questionId', $questionId, PDO::PARAM_INT);
+            // クエリの実行
+            $stmt->execute();
+
+            // 1件ずつ取得して2次元連想配列に格納
+            $answers = array();
+            while ($row = $stmt->fetch()) {
+                $answers[] = $row;
+            }
+            return $answers;
+        } catch (PDOException $e) {
+            return false;
+        }
+    }
 
     // 質問IDに紐づく回答情報を取得する
     // function getAnswersByQuestionId($questionId) {
