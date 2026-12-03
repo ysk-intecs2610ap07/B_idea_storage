@@ -1,6 +1,7 @@
 <?php
   /*
-  
+// 関数ファイルの呼び出し
+include "関数のファイル";
   
   session_start();  // セッション開始
 
@@ -11,16 +12,11 @@
     exit();
 
   } else if (isset($_POST['name']) && isset($_POST['password'])){
-
     // ログインしていないがユーザ名とパスワードが送信されたとき
-    // DBに接続
-    $dsn = 'mysql:host=localhost;dbname=tennis;charset=utf8'; 
-    $user = 'tennisuser';
-    $password = 'password';
+    // DBに接続しPDOインスタンスを作成
+    $db = Connect();
 
     try {
-      $db = new PDO($dsn, $user, $password);
-      $db->setAttribute(PDO::ATTR_EMULATE_PREPARES, false);
       // プリペアドステートメントを作成
       $stmt = $db->prepare("SELECT * FROM users WHERE name=:name AND password=:pass");
 
@@ -47,11 +43,8 @@
     }
   }
   // ログインしていない場合は以降のログインフォームを表示する
-
-
 */
   ?>
-
 
 
 <!DOCTYPE html>
@@ -60,7 +53,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="css/common.css">
-<title>Document</title>
+<title>ログイン画面</title>
 </head>
 <body>
     <main>
