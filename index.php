@@ -1,13 +1,13 @@
 <?php
 // 関数ファイルの呼び出し
 include "function.php";
-
 session_start();  // セッション開始
 
 if (isset($_SESSION['loginId'])) {
   // セッションにユーザIDがある=ログインしている
   // ログイン済みならトップページに遷移する
-  header('Location: questions.php');
+  header('Location: mokuzi.php');
+  // header('Location: questions.php');
   exit();
 
   // ログインしていないがユーザ名とパスワードが送信されたとき
@@ -15,14 +15,20 @@ if (isset($_SESSION['loginId'])) {
   // ユーザ情報がDBにあれば、セッションにユーザIDをセット
   if (isUser($_POST['userId'], $_POST['userPw']) == true) {
     $_SESSION['loginId'] = $_POST['userId'];
+    setcookie('loginId',$_POST['userId'], time()+60*60*24*30);
 
-    // $_SESSION['page']に値が入っていれば、元のページに戻る
+    // 値が入っていれば元のページに戻る
     if (isset($_SESSION['page'])) {
       header('Location:' . $_SESSION['page']);
+      unset($_SESSION['page']);
       exit();
-      // $_SESSION['page']に値が入っていなければ、question.phpへ
+
+      // ↓本番では消えます！値が入っていなければmokuzi.phpへ↓
     } else {
-      header('Location: questions.php');
+      header('Location: mokuzi.php');
+
+      // ↓本当はこれ！値が入っていなければquestion.phpへ↓
+      // header('Location: questions.php');
       exit;
     }
   } else {
@@ -47,6 +53,7 @@ if (isset($_SESSION['loginId'])) {
 
 <body>
   <main>
+    <p><a href="mokuzi.php">目次</a></p><br>
     <p><a href="questions.php">アイデア倉庫</a></p><br>
     <form action="index.php" method="post">
       <h2>ログイン画面</h2>
