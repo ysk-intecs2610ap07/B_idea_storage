@@ -4,23 +4,29 @@ include "function.php";
 
 session_start();  // セッション開始
 
-if (isset($_SESSION['id'])) {
+if (isset($_SESSION['loginId'])) {
   // セッションにユーザIDがある=ログインしている
   // ログイン済みならトップページに遷移する
   header('Location: questions.php');
   exit();
-} else if (isset($_POST['userId']) && isset($_POST['userPw'])) {
-  // ログインしていないがユーザ名とパスワードが送信されたとき
-  // ユーザ情報がDBにあれば
-  if (isUser($_POST['userId'], $_POST['userPw']) == true) {
-    // ユーザが存在していたら、セッションにユーザIDをセット
-    $_SESSION['id'] = $_POST['userId'];
-    header('Location: questions.php');
-    exit();
 
+  // ログインしていないがユーザ名とパスワードが送信されたとき
+} else if (isset($_POST['userId']) && isset($_POST['userPw'])) {
+  // ユーザ情報がDBにあれば、セッションにユーザIDをセット
+  if (isUser($_POST['userId'], $_POST['userPw']) == true) {
+    $_SESSION['loginId'] = $_POST['userId'];
+
+    // $_SESSION['page']に値が入っていれば、元のページに戻る
+    if (isset($_SESSION['page'])) {
+      header('Location:' . $_SESSION['page']);
+      exit();
+      // $_SESSION['page']に値が入っていなければ、question.phpへ
+    } else {
+      header('Location: questions.php');
+      exit;
+    }
   } else {
-    // ユーザ情報がDBになければ
-    // ユーザ名・パスワードが間違っている可能性あり
+    // ユーザ情報がDBになければ=ユーザ名・パスワードが間違っている可能性あり
     // もう一度ログインフォームを表示
     header('Location: index.php');
     exit();
@@ -41,13 +47,26 @@ if (isset($_SESSION['id'])) {
 
 <body>
   <main>
+    <p><a href="questions.php">アイデア倉庫</a></p><br>
     <form action="index.php" method="post">
-      <h1>アイデア倉庫</h1>
       <h2>ログイン画面</h2>
+      <?php
+      //   もし＄_SESSIONが１なら
+      if (!isset($_SESSION['err'])) {
+        echo "";
+      } elseif ($_SESSION['err'] == 2) {
+        echo "すでに登録されてるIDとパスワードです。ログインしてください";
+        unset($_SESSION['err']);
+      } elseif ($_SESSION['err'] == 3) {
+        echo "利用者登録に成功しました。ログインしてください";
+        unset($_SESSION['err']);
+      } else {
+      }
+      ?><br>
       <label class="sr-only">利用者ID</label>
-      <input type="text" id="userId" name="userId" class="form-control" placeholder="利用者ID">
+      <input type="text" id="userId" name="userId" class="form-control" placeholder="利用者ID"><br>
       <label class="sr-only">パスワード</label>
-      <input type="password" id="userPw" name="userPw" class="form-control" placeholder="パスワード">
+      <input type="password" id="userPw" name="userPw" class="form-control" placeholder="パスワード"><br>
       <input type="submit" class="btn btn-primary btn-block" value="ログイン">
       <p><a href="userAdd.php">新規登録の画面へ</a></p><br>
 
