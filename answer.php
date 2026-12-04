@@ -8,22 +8,44 @@
 </head>
 <body>
     <main>
+        <main role="main" class="container" style="padding:60px 15px 0">
         <!-- ここにメインコンテンツ（このコメントは消してください。） -->
 
-        <form action="detail.php" method="post">
+        <a href="questions.php">アイデア倉庫</a></p>
+        <form action="index.php" method="post">
+              <input type="submit" class="btn btn-primary" value="ログアウト"></form>
+              <div class="form-group">
+
+            <label>質問</label>
+            <input type="text" name="queation" class="form-control" >
+            <input type="hidden" name="id" value="">
+          </div>
+
           <div class="form-group">
             <label>回答</label>
-            <input type="text" name="answer" class="form-control">
+            <input type="text" name="answer" class="form-control" >
+            <input type="textarea" name="" placeholder="" class="form-control">
           </div>
-          
-          <input type="submit" class="btn btn-primary" value="登録">
+
+          <form action="answer_kansuu.php" method="post">
+          <input type="submit" class="btn btn-primary" value="登録"></form>
+
+          <form action="detail.php" method="post">
+          <input type="submit" class="btn btn-primary" value="  戻る"></form>
+
+           
+              
+        
+
         </form>
         <hr>
 <?php
 
-include "関数のファイル";
+$answer = $_POST["answer"];
 
-function Addanswer(int $userId, int $questionId, string $answer);
+
+/* include "function.php";
+
 try{
 
 $db = connect();
@@ -61,7 +83,7 @@ $db = connect();
 } catch (PDOException $e){
     exit('エラー:' . $e->getMessage());
 }
-
+*/
 ?>
 
 

@@ -8,6 +8,7 @@
 </head>
 <body>
     <main>
+         question.phpの画面
         <!-- ここにメインコンテンツ（このコメントは消してください。） -->
     </main>
 </body>
