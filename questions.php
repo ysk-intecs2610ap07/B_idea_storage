@@ -1,20 +1,37 @@
 <?php
 
+//関数ファイル接続
+include 'function.php';
 
-$dsn = 'mysql:host=localhost;dbname=ideastock;charset=utf8';
+
+
+//DB接続に使うデータ
+$dsn = 'mysql:host=localhost;dbname=ideastock;charset=utf8mb4';
 $user = 'root';
 $password = 'pass';
 
 
-
 try {
+    //DB接続
     $db = new PDO($dsn, $user, $password);
     $db->setAttribute(PDO::ATTR_EMULATE_PREPARES, false);
 
-    $stmt = $db->prepare("SELECT * FROM question INNER JOIN user ON question.userId = user.id ORDER BY date DESC");
-    
+    $id = intval($_POST['id']);
+    if ($_POST){
+    $stmt = $db->prepare("UPDATE question SET deleteFlg = 1");
     $stmt->execute();
-} catch (PDOException $e) {
+
+    header('Location: /questions.php');
+    exit;
+}
+
+
+
+    //質問一覧用のSQL文
+    $stmt = $db->prepare("SELECT * FROM question INNER JOIN user ON question.userId = user.id ORDER BY date DESC");
+    $stmt->execute();
+} //エラー時 
+catch (PDOException $e) {
     exit("エラー:" . $e->getMessage());
 }
 
@@ -31,7 +48,14 @@ try {
 
 <body>
     <main>
-        <?php while ($row = $stmt->fetch()) { ?>
+        <h1>アイデア倉庫</h1>
+        <a href="questionInput.php"><input type="submit" name="questionInput" value="質問"></a>
+        <a href="index.php"><input type="submit" name="logout" value="ログアウト"></a>
+        <!--質問一覧ここから-->
+        <?php while ($row = $stmt->fetch()) { 
+            //deleteFlg１の時スキップ
+            if($row['deleteFlg'] === 1) { continue; }?>
+            <!--deleteFlg０の時処理-->
             <div class="question">
 
                 <div class="questioner"><?php echo $row['loginId'] ? $row['loginId'] : '無名'; ?></div>
@@ -41,12 +65,20 @@ try {
                 </div>
 
                 <div class="question_footer">
+                    <!--詳細ボタン-->
                         <?php echo $row['date'] ?>
-                        <input type="hidden" name="id" value="<?php echo $row['id'] ?>">
-                        <input type="submit" value="削除" class="delete_btn">
+                        <a href="detail.php"><input type="submit" name="detail" value="詳細"></a>
+
+                        
+                        <form action="questions.php" method="post">
+                        
+                        <input type="submit" name="delete" value="削除">
+                        </form>
                 </div>
             </div>
         <?php }; ?>
+        <!--質問一覧ここまで-->
+
     </main>
 </body>
 
