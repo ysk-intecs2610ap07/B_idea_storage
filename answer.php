@@ -1,93 +1,188 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="css/common.css">
-<title>Document</title>
-</head>
-<body>
-    <main>
-        <main role="main" class="container" style="padding:60px 15px 0">
-        <!-- ここにメインコンテンツ（このコメントは消してください。） -->
-
-        <a href="questions.php">アイデア倉庫</a></p>
-        <form action="index.php" method="post">
-              <input type="submit" class="btn btn-primary" value="ログアウト"></form>
-              <div class="form-group">
-
-            <label>質問</label>
-            <input type="text" name="queation" class="form-control" >
-            <input type="hidden" name="id" value="">
-          </div>
-
-          <div class="form-group">
-            <label>回答</label>
-            <input type="text" name="answer" class="form-control" >
-            <input type="textarea" name="" placeholder="" class="form-control">
-          </div>
-
-          <form action="answer_kansuu.php" method="post">
-          <input type="submit" class="btn btn-primary" value="登録"></form>
-
-          <form action="detail.php" method="post">
-          <input type="submit" class="btn btn-primary" value="  戻る"></form>
-
-           
-              
-        
-
-        </form>
-        <hr>
 <?php
+session_start();
 
-$answer = $_POST["answer"];
+  include "function.php";
+
+  //セッションにidの値が入ってなかったら（ログインしてなければ）
+  /*if (!isset($_SESSION['loginId'])){
+    //ログイン画面に遷移する
+    $_SESSION['page'] = $_GET['page'];
+    header('Location:index.php');
+    exit;
+  }
+ */
+
+  // 質問IDを取得
+  //POSTでIDが送られたらPOSTから取得
+  //POSTになければGETから取得
+  $questionId = $_POST['id'] ?? $_GET['id'] ?? null;
 
 
-/* include "function.php";
+  /*foreach(getQuestionById($questionId) as $question){
+    echo $question . "<br>";
+  }*/
 
-try{
+    // 質問IDに紐づく回答一覧を取得する
+    function getAnswersByQuestionId($questionId) {
 
-$db = connect();
+     try {
+        // DBに接続
+        $db = Connect();
 
-    //DBの情報を持つもののprepare機能を使用して実行するSQLを用意する
-    //prepareの戻り値は実行するSQLの情報を格納したもの
-    
-    $stmt = $db->prepare( "
-    INSERT INTO answers (user_id, question_id, answer) 
-            VALUES (:user_id, :question_id, :answer, NOW())");
+        // SQLを準備
+        $stmt = $db->prepare(
+            "SELECT answer.id, answer.userId, user.name,
+                    answer.answer, answer.date
+             FROM answer
+             INNER JOIN user ON answer.userId = user.id
+             WHERE answer.questionId = :questionId
+             AND answer.deleteFlg = 0
+             ORDER BY answer.date ASC"
+        );
 
-    $stmt = $db->prepare("SELECT * FROM question  :userID, :question, :date");
-    // パラメータを割り当て
-    $stmt->bindParam(':userID', $userId, PDO::PARAM_INT);
-    $stmt->bindParam(':question', $question, PDO::PARAM_INT);
-    $stmt->bindParam(':date', $date, PDO::PARAM_INT);
+        // パラメータを割り当て
+        $stmt->bindParam(':questionId', $questionId, PDO::PARAM_INT);
 
-    //プレースホルダーに値を設定
-    //実行するＳＱＬの情報を格納したもののbindParamの機能を使用して値の埋め込み
-    $stmt->bindParam(':user_id', $userId, PDO::PARAM_INT);
-    $stmt->bindParam(':question_id', $questionId, PDO::PARAM_INT);
-    $stmt->bindParam(':answer', $answer, PDO::PARAM_STR);
-    
-    //実行するSQLの情報を格納したもののexecuteの機能を使用してＳＱＬを実行
-    return $stmt->execute([
-        ':user_id'     => $userId,
-        ':question_id' => $questionId,
-        ':answer'      => $answer
-    ]);
-      
+        // クエリの実行
+        $stmt->execute();
 
-    header('Location: bbs.php');
-    exit();
+        // 回答を配列に格納
+        $answers = array();
 
-} catch (PDOException $e){
-    exit('エラー:' . $e->getMessage());
+        while ($row = $stmt->fetch()) {
+            $answers[] = $row;
+        }
+
+        return $answers;
+
+    } catch (PDOException $e) {
+        return false;
+    }
 }
-*/
+
+  try {
+    // DBに接続
+    $db = connect();
+
+    // 回答登録処理
+if (isset($_POST['answer'])) {
+
+    // 回答内容を取得
+    $answer = $_POST['answer'];
+
+    // ログインユーザーIDを取得
+    //一旦１でやってみる
+    /*$userId = $_SESSION['id'];*/
+     $userId = 1;
+
+    // 回答を登録
+    $result = addAnswer($userId, $questionId, $answer);
+
+    // 登録できた場合 （あとでdetail.phpに変更）
+    if ($result) {
+        header('Location: answer.php?id=' . $questionId);
+        exit();
+    } else {
+        echo "回答の登録に失敗しました。";
+    }
+}
+
+    // 質問情報を取得
+    $stmt = $db->prepare("
+      SELECT question.*, user.name
+      FROM question
+      JOIN user ON question.userId = user.id
+      WHERE question.id = :id");
+
+    // パラメータを割り当て
+    $stmt->bindParam(':id', $questionId, PDO::PARAM_INT);
+
+    // クエリの実行
+    $stmt->execute();
+
+    // 質問情報を取得
+    $question = $stmt->fetch();
+
+     $answers = getAnswersByQuestionId($questionId);
+
+  } catch (PDOException $e) {
+    exit("エラー：" . $e->getMessage());
+  }
+
+
 ?>
 
 
 
-    </main>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>回答入力</title>
+  <link rel="stylesheet" href="css/common.css">
+</head>
+
+<body>
+
+<main role="main" class="container" style="padding:60px 15px 0">
+
+  <a href="questions.php">アイデア倉庫</a>
+
+  <form action="logout.php" method="post">
+    <input type="submit" class="btn btn-primary" value="ログアウト">
+  </form>
+
+  <h3>質問</h3>
+
+  <div class="form-group">
+    <p><?php echo $question['name']; ?></p>
+    <p><?php echo $question['question']; ?></p>
+    <p><?php echo $question['date']; ?></p>
+  </div>
+
+  <h3>回答一覧</h3>
+
+<?php
+if ($answers !== false) {
+    foreach ($answers as $answer) {
+?>
+
+    <div class="form-group">
+        <p><?php echo $answer['name']; ?></p>
+        <p><?php echo $answer['answer']; ?></p>
+        <p><?php echo $answer['date']; ?></p>
+    </div>
+
+<?php
+    }
+} else {
+    echo "回答の取得に失敗しました。";
+}
+?>
+
+
+  <form action="answer.php" method="post">
+
+    <input type="hidden" name="id"
+           value="<?php echo $question['id']; ?>">
+
+    <div class="form-group">
+      <label>回答</label>
+      <textarea name="answer" class="form-control" rows="5"></textarea>
+    </div>
+
+    <input type="submit" class="btn btn-primary" value="登録">
+
+  </form>
+
+  <form action="detail.php" method="get">
+    <input type="hidden" name="id"
+           value="<?php echo $question['id']; ?>">
+
+    <input type="submit" class="btn btn-primary" value="戻る">
+  </form>
+
+</main>
+
 </body>
 </html>
