@@ -3,10 +3,9 @@
 //関数ファイル接続
 include 'function.php';
 
-
-
+$row = getQuestion();
 //DB接続に使うデータ
-$dsn = 'mysql:host=localhost;dbname=ideastock;charset=utf8mb4';
+/*$dsn = 'mysql:host=localhost;dbname=ideastock;charset=utf8mb4';
 $user = 'root';
 $password = 'pass';
 
@@ -34,6 +33,8 @@ try {
 catch (PDOException $e) {
     exit("エラー:" . $e->getMessage());
 }
+*/
+
 
 ?>
 <!DOCTYPE html>
@@ -51,11 +52,13 @@ catch (PDOException $e) {
         <h1>アイデア倉庫</h1>
         <a href="questionInput.php"><input type="submit" name="questionInput" value="質問"></a>
         <a href="index.php"><input type="submit" name="logout" value="ログアウト"></a>
-        <!--質問一覧ここから-->
-        <?php while ($row = $stmt->fetch()) { 
-            //deleteFlg１の時スキップ
+        
+
+        <?php
+        /* while ($row = $stmt->fetch()) { 
+            
             if($row['deleteFlg'] === 1) { continue; }?>
-            <!--deleteFlg０の時処理-->
+            
             <div class="question">
 
                 <div class="questioner"><?php echo $row['loginId'] ? $row['loginId'] : '無名'; ?></div>
@@ -65,7 +68,7 @@ catch (PDOException $e) {
                 </div>
 
                 <div class="question_footer">
-                    <!--詳細ボタン-->
+                    
                         <?php echo $row['date'] ?>
                         <a href="detail.php"><input type="submit" name="detail" value="詳細"></a>
 
@@ -76,8 +79,8 @@ catch (PDOException $e) {
                         </form>
                 </div>
             </div>
-        <?php }; ?>
-        <!--質問一覧ここまで-->
+        <?php }; */?>
+       
 
     </main>
 </body>
