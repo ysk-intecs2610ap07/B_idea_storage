@@ -1,0 +1,36 @@
+@charset "utf-8";
+/* 共通設定 */
+.content_wrap {
+    max-width: 800px;
+    margin: 0 auto;
+}
+.content {
+    background-color: #ddd;
+    padding: 1em 1em;
+    border-radius: 10px;
+}
+.horizon {
+    display: flex;
+    justify-content: flex-start;
+}
+.frame01 {
+    padding: 1em 1em;
+    background-color: #eee;
+    border-radius: 10px;
+}
+
+.name {
+    font-size: 120%;
+    font-weight: bold;
+}
+
+/* 個別設定 */
+.answer_wrap {
+    padding-left: 1.5em;
+}
+.answer_detail:not(:last-of-type) {
+    margin-bottom: 1em;
+}
+.back {
+    margin: 1em 0;
+}
