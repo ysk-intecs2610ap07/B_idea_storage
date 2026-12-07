@@ -6,25 +6,6 @@
         deleteAnswer(intval($_POST['asnswerId']));
     }
 
-    // loginId から userIDを取得
-    function getUserId($loginId) {
-        try {
-            // DBに接続
-            $db = Connect();
-            // プリペアドステートメントを作成
-            $stmt = $db->prepare("SELECT id FROM user WHERE loginId = :loginId");
-            // パラメータを割り当て
-            $stmt->bindParam(':loginId', $loginId, PDO::PARAM_STR);
-            // クエリの実行
-            $stmt->execute();
-    
-            // 連想配列で返す、未登録のとき false で返す
-            return $stmt->fetch()['id'];
-        } catch (PDOException $e) {
-            return false;
-        }
-    }
-
     // セッション内の loginId から userIDを取得
     // loginId = null;
     // $userId = 0;
