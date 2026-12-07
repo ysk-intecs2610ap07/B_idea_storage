@@ -56,8 +56,8 @@ if (empty($errors)) {
         $updatedText = updateQuestion($PostQuestionId, $PostQuestionText);
         if ($updatedText === true) {
           // 更新成功時はセッションに完了メッセージを保存し、詳細ページへリダイレクト
-            $_SESSION['flash_message'] = '質問を更新しました。';
-            header('Location: questionEditBbs.php?questionId=' . $PostQuestionId);//結合時はdetailに遷移するようにする
+            $_SESSION['questionId'] = $PostQuestionId;
+            header('Location: questionEditBbs.php?questionId=' . $PostQuestionId);//結合時はdetail.phpに遷移するようにする
             exit;
         } else {
           // 更新失敗時（falseなど）はエラー配列にメッセージを追加し、元の投稿内容を戻す
