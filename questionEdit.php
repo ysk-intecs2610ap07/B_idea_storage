@@ -1,40 +1,68 @@
 <?php
+  session_start();
   include 'function.php';
   $dsn = 'mysql:host=localhost;dbname=ideastock;charset=utf8';
   $user = 'root';
   $password = 'pass';
 
-  //GETで渡された値の受け取り
-  $questionId = $_GET['questionId']??''; 
-  $questionText = $_GET['question']??'';
 
-  //POSTで渡された値の受け取り
-  $PostQuestionId = $_POST['questionId']??'';
-  $PostQuestionText = $_POST['question']??'';
+  // GETまたはPOSTから質問IDを受け取る
+  $questionId = $_GET['questionId'] ?? ($_POST['questionId'] ?? '');
+  $questionText = $_GET['question'] ?? '';
+  $page = $_GET['page'] ?? '';
+ 
+  /*
+  if(!isset($_SESSION['loginId'])){
+    $_SESSION['page'] = $page;
+    header('index.php');
+    exit();
+  }
+*/
 
-  $updatedText = updateQuestion($PostQuestionId, $PostQuestionText);
+  //var_dump([$PostQuestionId],
+  //[$PostQuestionText]);
 
-  var_dump([$PostQuestionId],
-  [$PostQuestionText]);
-
-  // 更新ボタンの横にエラーメッセージを出す
-  $err = '';
-  if ($questionText === '') {
-    $err = '編集内容を入力してください。';
-  } elseif (mb_strlen($questionText, 'UTF-8') > 256) {
-    $err = '文字数を超えています。';
+// DBから元の質問データを取得
+  $originalQuestion = '';
+  if ($questionId !== '') {
+      $questionData = getQuestionById($questionId);
+      // 戻り値のキー名が 'question' の場合（違う場合は実際のキー名に変更）
+      $originalQuestion = $questionData['question'] ?? '';
   }
 
-  //更新処理ができた場合はTrueが返ってくるので、その場合は詳細画面に遷移する
-  //falseの場合はエラーメッセージを出す。
+  // フォームに表示する初期値（最初は元の投稿内容）
+  $question = $originalQuestion;
+  $errors = [];
+
+// フォームが送信されたときの処理
+  if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // 値を受け取る（未送信の場合は空文字にする）
+    $question = $_POST['question'] ?? '';
+
+// 空白チェック（前後の全角・半角スペースを除去して空かどうか判定）
+      if (trim(mb_convert_kana($question, 's', 'UTF-8')) === '') {
+          $errors[] = 'テキストエリアが空白です。内容を入力してください。';
+          // 更新処理は行わず、元の投稿内容に戻す
+          $question = $originalQuestion;
+      }
 
 
-  //未ログインユーザーはログイン画面に返す
+// エラーがなければ更新処理を実行
+if (empty($errors)) {
+        $PostQuestionId = $_POST['questionId'] ?? $questionId;
+        $PostQuestionText = $_POST['question'] ?? '';
 
-  //sessionが生かせる状態にしないといけない（詳細画面に帰るので）
+        $updatedText = updateQuestion($PostQuestionId, $PostQuestionText);
+        if ($updatedText === true) {
+            $_SESSION['flash_message'] = '質問を更新しました。';
+            header('Location: questionEditBbs.php?questionId=' . $PostQuestionId);//結合時はdetailに遷移するようにする
+            exit;
+        } else {
+            $errors[] = '更新に失敗しました。';
+        }
+    }
+  }
   ?>
-
-  
 
 <!DOCTYPE html>
 <html lang="ja">
@@ -46,29 +74,22 @@
 </head>
 <body>
     <main>
-        <form action="questionEdit.php" method="post">
+        <form action="" method="post">
           <input type="hidden" name="questionId" value="<?php echo htmlspecialchars($questionId ?? '', ENT_QUOTES, 'UTF-8'); ?>">
           <div class="form-group">
             <label>質問を編集する</label><br>
-        <textarea name="question" class="form-control" rows="5"><?php
-          if (!empty($questionId)) {
-            $questionData = getQuestionById($questionId);
-            echo $questionData['question'];
-            } else {
-            $updatedQuestionData = getQuestionById($PostQuestionId);
-            echo $updatedQuestionData['question'];
-            }
-              var_dump([$updatedText]);
-          ?></textarea>
+<textarea name="question" class="form-control" rows="5">
+<?= $question ?>
+</textarea>
           </div>
-          <div class="form-group">
+<div class="form-group">
             <input type="submit" class="btn btn-primary" value="更新">
-            <?php if (!empty($err)): ?>
-            <span class="error-message"><?= $err ?></span>
+            <?php if (!empty($errors)): ?>
+            <span class="error-message" style="color: red;"><?= implode(' / ', $errors) ?></span>
             <?php endif; ?>
           </div>
         </form>
-        <form action="questionEditBbs.php" method="get">        
+        <form action="detail.php" method="get">        
           <input type="submit" class="btn btn-primary" value="戻る">
         </form>
         <hr>
