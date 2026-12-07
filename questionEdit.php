@@ -32,6 +32,7 @@
 
   // フォームに表示する初期値（最初は元の投稿内容）
   $question = $originalQuestion;
+
   $errors = [];
 
 // フォームが送信されたときの処理
@@ -54,10 +55,12 @@ if (empty($errors)) {
 
         $updatedText = updateQuestion($PostQuestionId, $PostQuestionText);
         if ($updatedText === true) {
+          // 更新成功時はセッションに完了メッセージを保存し、詳細ページへリダイレクト
             $_SESSION['flash_message'] = '質問を更新しました。';
             header('Location: questionEditBbs.php?questionId=' . $PostQuestionId);//結合時はdetailに遷移するようにする
             exit;
         } else {
+          // 更新失敗時（falseなど）はエラー配列にメッセージを追加し、元の投稿内容を戻す
             $errors[] = '更新に失敗しました。';
         }
     }
@@ -70,7 +73,7 @@ if (empty($errors)) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="css/common.css">
-<title>Document</title>
+<title>questionEdit</title>
 </head>
 <body>
     <main>
@@ -78,22 +81,24 @@ if (empty($errors)) {
           <input type="hidden" name="questionId" value="<?php echo htmlspecialchars($questionId ?? '', ENT_QUOTES, 'UTF-8'); ?>">
           <div class="form-group">
             <label>質問を編集する</label><br>
+            <!-- テキストエリアには現在の $question（エラー時は $originalQuestion に戻った値）を表示 -->
 <textarea name="question" class="form-control" rows="5">
 <?= $question ?>
 </textarea>
           </div>
 <div class="form-group">
             <input type="submit" class="btn btn-primary" value="更新">
+            <!-- $errors にメッセージがある場合、更新ボタンの右側に赤字で表示 -->
             <?php if (!empty($errors)): ?>
             <span class="error-message" style="color: red;"><?= implode(' / ', $errors) ?></span>
             <?php endif; ?>
           </div>
         </form>
+        <!-- 前の画面へ戻るフォーム -->
         <form action="detail.php" method="get">        
           <input type="submit" class="btn btn-primary" value="戻る">
         </form>
         <hr>
-        <!-- 本文ここまで -->
     </main>
 
 </body>
