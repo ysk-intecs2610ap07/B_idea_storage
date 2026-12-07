@@ -19,8 +19,12 @@ if ($viewName == '' || $userId == '' || $pass == '') {
         $_SESSION['err'] = 2;
         header("Location:index.php");
         exit;    
-} else {
+}elseif(!getUserId($userId)==false){
+        $_SESSION['err'] = 3;
+        header("Location:userAdd.php");
+        exit;
+}else {
     addUser($viewName, $userId, $pass);
-    $_SESSION['err'] = 3;
+    $_SESSION['err'] = 4;
 }
 header("Location:index.php");
