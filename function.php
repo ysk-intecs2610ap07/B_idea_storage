@@ -290,4 +290,22 @@
             return false;
         }
     }
+    // loginId から userID を取得
+    function getUserId($loginId) {
+        try {
+            // DBに接続
+            $db = Connect();
+            // プリペアドステートメントを作成
+            $stmt = $db->prepare("SELECT id FROM user WHERE loginId = :loginId");
+            // パラメータを割り当て
+            $stmt->bindParam(':loginId', $loginId, PDO::PARAM_STR);
+            // クエリの実行
+            $stmt->execute();
+    
+            // userテーブルのidで返す、未登録のとき false で返す
+            return $stmt->fetch()['id'];
+        } catch (PDOException $e) {
+            return false;
+        }
+    }
 ?>
