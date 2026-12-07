@@ -1,39 +1,7 @@
 <?php
-
+session_start();
 //関数ファイル接続
 include 'function.php';
-
-$row = getQuestion();
-//DB接続に使うデータ
-/*$dsn = 'mysql:host=localhost;dbname=ideastock;charset=utf8mb4';
-$user = 'root';
-$password = 'pass';
-
-
-try {
-    //DB接続
-    $db = new PDO($dsn, $user, $password);
-    $db->setAttribute(PDO::ATTR_EMULATE_PREPARES, false);
-
-    $id = intval($_POST['id']);
-    if ($_POST){
-    $stmt = $db->prepare("UPDATE question SET deleteFlg = 1");
-    $stmt->execute();
-
-    header('Location: /questions.php');
-    exit;
-}
-
-
-
-    //質問一覧用のSQL文
-    $stmt = $db->prepare("SELECT * FROM question INNER JOIN user ON question.userId = user.id ORDER BY date DESC");
-    $stmt->execute();
-} //エラー時 
-catch (PDOException $e) {
-    exit("エラー:" . $e->getMessage());
-}
-*/
 
 
 ?>
@@ -49,37 +17,65 @@ catch (PDOException $e) {
 
 <body>
     <main>
-        <h1>アイデア倉庫</h1>
-        <a href="questionInput.php"><input type="submit" name="questionInput" value="質問"></a>
-        <a href="index.php"><input type="submit" name="logout" value="ログアウト"></a>
+    
         
+<!--質問ボタン-->
+ <?php
+    if (!isset($_SESSION['id'])) {?>
+    <!--未ログイン中-->
+    <form action=index.php method="post">
+    <input type="submit" value="質問">
+    </form>
+    <?php } else { ?>
+    <!--ログイン中-->
+    <a href=questionInput.php><input type="submit" value="質問"></a>
+    <?php } ?>
 
-        <?php
-        /* while ($row = $stmt->fetch()) { 
-            
-            if($row['deleteFlg'] === 1) { continue; }?>
-            
-            <div class="question">
 
-                <div class="questioner"><?php echo $row['loginId'] ? $row['loginId'] : '無名'; ?></div>
+<!--ログアウトボタン-->
+<form action="index.php" method="post">
+    <input type="submit" 
 
-                <div class="question_body">
-                    <p class="question_text"><?php echo nl2br($row['question']) ?></p>
-                </div>
+    <?php if (!isset($_SESSION['id'])) {?>
+    echo value="ログイン">
 
-                <div class="question_footer">
-                    
-                        <?php echo $row['date'] ?>
-                        <a href="detail.php"><input type="submit" name="detail" value="詳細"></a>
+    <?php } else { ?>
+    echo value="ログアウト">
+    <?php } ?>
+    
+</form>
 
-                        
-                        <form action="questions.php" method="post">
-                        
-                        <input type="submit" name="delete" value="削除">
-                        </form>
-                </div>
-            </div>
-        <?php }; */?>
+
+<!--質問一覧繰り返し-->
+<?php
+    $questions = getQuestion();
+    // foreach ($questions as $question) {
+    // echo "<div>" . $question['name']. "</div>";
+    // echo $question['question']. "<br>"; 
+    // echo $question['date']. "<br>";
+    // }
+    // echo '<pre>';
+    // var_dump($questions);
+    // echo '</pre>';
+?>
+
+<?php foreach ($questions as $question): ?>
+
+<div>
+    <div><?php echo $question['name']; ?></div>
+    <div><?php echo $question['question']; ?></div>
+    <div><?php echo $question['date']; ?></div>
+    <form action="detail.php" method="GET">
+        <input type="hidden" name="questionId" value="<?php echo $question['id']; ?>">
+        <input type="submit" value="詳細">
+    </form>
+</div>
+
+<?php endforeach; ?>
+
+
+
+        
        
 
     </main>
