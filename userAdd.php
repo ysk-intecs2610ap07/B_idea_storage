@@ -19,7 +19,7 @@
             if (!isset($_SESSION['err'])) {
                 echo "";
             } elseif ($_SESSION['err'] == 1) {
-                echo "エラー！空欄の項目があります";
+                echo '<div style="color: #f90f0f;">エラー！空欄の項目があります</div>';
                 unset($_SESSION['err']);
             }else{
             }

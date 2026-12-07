@@ -15,7 +15,7 @@ if (isset($_SESSION['loginId'])) {
   // ユーザ情報がDBにあれば、セッションにユーザIDをセット
   if (isUser($_POST['userId'], $_POST['userPw']) == true) {
     $_SESSION['loginId'] = $_POST['userId'];
-    setcookie('loginId',$_POST['userId'], time()+60*60*24*30);
+    setcookie('loginId', $_POST['userId'], time() + 60 * 60 * 24 * 30);
 
     // 値が入っていれば元のページに戻る
     if (isset($_SESSION['page'])) {
@@ -34,6 +34,7 @@ if (isset($_SESSION['loginId'])) {
   } else {
     // ユーザ情報がDBになければ=ユーザ名・パスワードが間違っている可能性あり
     // もう一度ログインフォームを表示
+    $_SESSION['err'] = 1;
     header('Location: index.php');
     exit();
   }
@@ -48,7 +49,7 @@ if (isset($_SESSION['loginId'])) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="css/common.css">
-  <title>ログイン画面</title>
+  <title>ログイン</title>
 </head>
 
 <body>
@@ -58,14 +59,17 @@ if (isset($_SESSION['loginId'])) {
     <form action="index.php" method="post">
       <h2>ログイン画面</h2>
       <?php
-      //   もし＄_SESSIONが１なら
+      //   エラー表示
       if (!isset($_SESSION['err'])) {
         echo "";
+      } elseif ($_SESSION['err'] == 1) {
+        echo '<div style="color: #f90f0f;">IDもしくはパスワードが間違っています</div>';
+        unset($_SESSION['err']);
       } elseif ($_SESSION['err'] == 2) {
-        echo "すでに登録されてるIDとパスワードです。ログインしてください";
+        echo '<div style="color: #f90f0f;">すでに登録されてるIDとパスワードです。ログインしてください</div>';
         unset($_SESSION['err']);
       } elseif ($_SESSION['err'] == 3) {
-        echo "利用者登録に成功しました。ログインしてください";
+        echo '<div style="color: #0f94f9;">利用者登録に成功しました。ログインしてください</div>';
         unset($_SESSION['err']);
       } else {
       }
