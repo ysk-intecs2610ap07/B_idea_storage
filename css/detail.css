@@ -29,7 +29,9 @@
 .a_detail .date {
     font-size: 80%;
 }
-
+.a_detail:not(:last-of-type) {
+    margin-bottom: 1em;
+}
 .answer_wrap h2 {
     text-align: left;
 }
