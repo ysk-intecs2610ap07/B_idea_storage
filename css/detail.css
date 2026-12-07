@@ -1,36 +1,57 @@
 @charset "utf-8";
-/* 共通設定 */
-.content_wrap {
-    max-width: 800px;
-    margin: 0 auto;
-}
-.content {
-    background-color: #ddd;
-    padding: 1em 1em;
-    border-radius: 10px;
-}
-.horizon {
-    display: flex;
-    justify-content: flex-start;
-}
-.frame01 {
-    padding: 1em 1em;
-    background-color: #eee;
-    border-radius: 10px;
-}
-
-.name {
-    font-size: 120%;
-    font-weight: bold;
-}
-
-/* 個別設定 */
-.answer_wrap {
-    padding-left: 1.5em;
-}
-.answer_detail:not(:last-of-type) {
+.question_wrap {
     margin-bottom: 1em;
 }
-.back {
-    margin: 1em 0;
+.question_wrap h2 {
+    text-align: left;
+}
+.q_detail .name {
+    font-weight: bold;
+    font-size: 110%;
+    margin-bottom: 0.3em;
+}
+.q_detail .cont {
+    font-size: 90%;
+    margin-bottom: 0.6em;
+}
+.q_detail .date {
+    font-size: 80%;
+}
+.a_detail .name {
+    font-weight: bold;
+    font-size: 110%;
+    margin-bottom: 0.3em;
+}
+.a_detail .cont {
+    font-size: 90%;
+    margin-bottom: 0.6em;
+}
+.a_detail .date {
+    font-size: 80%;
+}
+
+.answer_wrap h2 {
+    text-align: left;
+}
+.answer_wrap {
+    width: 94%;
+    margin-left: auto;
+}
+.textarea_wrap {
+    margin-bottom: 2em;
+}
+.horizon form:last-of-type {
+    margin-left: 1em;
+}
+.horizon input[type="submit"] {
+    font-size: 80%;
+}
+.horizon .delete {
+    background-color: #FA699E;
+}
+.error {
+    padding-left: 1em;
+}
+.error {
+    padding-left: 1em;
 }
