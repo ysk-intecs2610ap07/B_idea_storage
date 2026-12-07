@@ -4,7 +4,7 @@ session_start();  // セッション開始
 include 'function.php';  // 共通の関数ファイル（道具箱）を読み込む
 
 // ログインしていない場合はログイン画面へ
-if (!isset($_SESSION['id'])) {
+if (!isset($_SESSION['loginId'])) {
     header('Location: index.php');
     exit();
 }
@@ -20,8 +20,16 @@ if (isset($_POST['question'])) {
     if ($question == '') {
         $err = '質問を入力してください';
     } else {
+        var_dump($_SESSION['loginId'], $question);
+exit();
+
+
+
         // 道具箱の関数で質問を登録する
-        if (addQuestion($_SESSION['id'], $question)) {
+        if (addQuestion($_SESSION['loginId'], $question)) {
+            var_dump($question);
+            exit();
+
             // 登録できたら質問一覧画面へ
             header('Location: questions.php');
             exit();
@@ -33,12 +41,14 @@ if (isset($_POST['question'])) {
 ?>
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="css/common.css">
-<title>質問入力画面</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/common.css">
+    <title>質問入力画面</title>
 </head>
+
 <body>
     <main>
         <p><a href="questions.php">戻る</a></p>
@@ -48,7 +58,7 @@ if (isset($_POST['question'])) {
         <h1>アイデア倉庫</h1>
         <h2>質問入力画面</h2>
         <?php if ($err != ''): ?>
-        <p><?php echo $err; ?></p>
+            <p><?php echo $err; ?></p>
         <?php endif; ?>
         <form action="questionInput.php" method="post">
             <div class="form-group">
@@ -62,4 +72,5 @@ if (isset($_POST['question'])) {
         </form>
     </main>
 </body>
+
 </html>
