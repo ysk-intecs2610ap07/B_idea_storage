@@ -290,7 +290,7 @@
             return false;
         }
     }
-    // loginId から userIDを取得
+    // loginId から userID を取得
     function getUserId($loginId) {
         try {
             // DBに接続
