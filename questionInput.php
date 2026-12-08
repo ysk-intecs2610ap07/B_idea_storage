@@ -72,5 +72,6 @@ if (isset($_POST['question'])) {
         </div>
     </main>
     <?php include('includes/footer.php'); ?>
+   </main>
 </body>
 </html>
