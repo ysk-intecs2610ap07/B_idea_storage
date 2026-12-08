@@ -5,11 +5,12 @@ session_start();
 //関数ファイル接続
 include 'function.php';
 
-//$loginIdにtrueを入れる
+//ログイン確認
+// $loginId = 'testuser1';
+$loginId = '';
 if (isset($_SESSION['loginId'])) { // セッションにloginId が入っていたら
     $loginId = isset($_SESSION['loginId']);
 }
-// $loginId = 'testuser1';
 $userID = getUserId($loginId);
 
 //質問削除処理
