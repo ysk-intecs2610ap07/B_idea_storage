@@ -121,10 +121,12 @@ textarea {
 }
 /* フッター */
 footer {
+    font-size: 120%;
+    font-weight: bold;
     color: #ddd;
     background-color: #167D8D;
     text-align: center;
-    padding: 1em 1em;
+    padding: 1.6em 1em;
 }
 
 /* レスポンシブ設定 */
