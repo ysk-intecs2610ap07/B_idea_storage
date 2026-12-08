@@ -1,7 +1,12 @@
+
+questionInput.php
+100%
 <?php
 session_start();  // セッション開始
 
+
 include 'function.php';  // 共通の関数ファイル（道具箱）を読み込む
+
 
 // ログインしていない場合はログイン画面へ
 if (!isset($_SESSION['loginId'])) {
@@ -9,12 +14,15 @@ if (!isset($_SESSION['loginId'])) {
     exit();
 }
 
+
 $err = '';       // エラーメッセージ
 $question = '';  // 入力された質問（エラー時に画面に残す）
+
 
 // 登録ボタンが押されたとき（質問が送られてきたとき）
 if (isset($_POST['question'])) {
     $question = $_POST['question'];
+
 
     // 入力チェック：空の場合は登録しない
     if ($question == '') {
@@ -22,16 +30,8 @@ if (isset($_POST['question'])) {
     } elseif (mb_strlen($question) > 256) {
         $err = '登録できません';
     } else {
-        var_dump($_SESSION['loginId'], $question);
-        exit();
-
-
-
         // 道具箱の関数で質問を登録する
         if (addQuestion($_SESSION['loginId'], $question)) {
-            var_dump($question);
-            exit();
-
             // 登録できたら質問一覧画面へ
             header('Location: questions.php');
             exit();
@@ -44,12 +44,14 @@ if (isset($_POST['question'])) {
 <!DOCTYPE html>
 <html lang="ja">
 
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/common.css">
     <title>質問入力画面</title>
 </head>
+
 
 <body>
     <main>
@@ -67,9 +69,11 @@ if (isset($_POST['question'])) {
             </div>
             <input type="submit" class="btn btn-primary" value="登録">
 
+
             <?php if ($err != ''): ?>
                 <span class="error-message" style="color: red;"><?php echo $err; ?></span>
             <?php endif; ?>
+
 
         </form>
         <form action="questions.php" method="get">
@@ -77,5 +81,6 @@ if (isset($_POST['question'])) {
         </form>
     </main>
 </body>
+
 
 </html>
