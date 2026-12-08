@@ -4,13 +4,13 @@ session_start();
   include "function.php";
 
     //セッションにidの値が入ってなかったら（ログインしてなければ）
-  /*if (!isset($_SESSION['loginId'])){
+  if (!isset($_SESSION['loginId'])){
     //ログイン画面に遷移する　あとで有効にする
     $_SESSION['page'] = $_GET['page'];
     header('Location:index.php');
     exit;
   }
- */
+ 
 
   // 質問IDを取得
   //POSTでIDが送られたらPOSTから取得
@@ -47,15 +47,15 @@ session_start();
 
     // ログインユーザーIDを取得
     //一旦１でやってみる
-    /*$userId = $_SESSION['id'];*/
-     $userId = 1;
+    $userId = $_SESSION['id'];
+    /*$userId = 1;*/
 
     // 回答を登録
     $result = addAnswer($userId, $questionId, $answer);
 
     // 登録できた場合 （あとでdetail.phpに変更）
     if ($result) {
-              header('Location: answer.php?id=' . $questionId);
+              header('Location: detail.php?id=' . $questionId);
               exit();
           } else {
               $errors[] = '登録に失敗しました';
@@ -115,34 +115,7 @@ session_start();
     <div class="date"><p><?php echo $question['date']; ?></p>
   </div></div>
 
-  
-<?php /*
- // 回答データが取得できているか確認
-if ($answers !== false && !empty($answers)) {
 
-    // 回答を1件ずつ取り出す
-    foreach ($answers as $answer) {
-?>
-
-    <div class="form-group">
-        <!-- 回答者の名前 -->
-        <p><?php echo htmlspecialchars($answer['name'], ENT_QUOTES, 'UTF-8'); ?></p>
-
-        <!-- 回答内容 -->
-        <p><?php echo htmlspecialchars($answer['answer'], ENT_QUOTES, 'UTF-8'); ?></p>
-
-        <!-- 回答日時 -->
-        <p><?php echo htmlspecialchars($answer['date'], ENT_QUOTES, 'UTF-8'); ?></p>
-    </div>
-
-<?php
-    }
-
-} else {
-    // 回答がない場合
-    echo "回答がありません";
-}
- */?>
 
   <div class="answer_wrap">
   <form action="answer.php" method="post">
