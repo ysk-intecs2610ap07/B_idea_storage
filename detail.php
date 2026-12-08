@@ -5,28 +5,25 @@
     if (isset($_POST['asnswerId'])) {
         deleteAnswer(intval($_POST['asnswerId']));
     }
-    // $_SESSION['loginId'] = 'testname6';
 
     // セッション内の loginId から userIDを取得
-    // $loginId = null;
-    // $userId = 0;
-    // if (isset($_SESSION['loginId'])) {
-    //     $loginId = $_SESSION['loginId']; // こっちが本番
-    //     $userId = getUserId($loginId);
-    // }
-    $loginId = 'testuser6'; // 仮の値を入れる用
-    $userId = getUserId($loginId); // 仮の値でuserId
+    $loginId = null;
+    $userId = 0;
+    if (isset($_SESSION['loginId'])) {
+        $loginId = $_SESSION['loginId'];
+        $userId = getUserId($loginId);
+    }
+
+    $userId = getUserId($loginId); // userId をセッションから取得
 
     // セッション内 または GET から questionId を取得
-    // $questionId = 0;
-    // if (isset($_SESSION['questionId'])) {
-    //     $questionId = intval($_SESSION['questionId']); // こっちが本番
-    // } 
-    // if (isset($_GET['questionId'])) {
-    //     $questionId = intval($_GET['questionId']); // こっちが本番
-    // }
-
-    $questionId = 6; // 仮の値を入れる用
+    $questionId = 0;
+    if (isset($_SESSION['questionId'])) {
+        $questionId = intval($_SESSION['questionId']);
+    } 
+    if (isset($_GET['questionId'])) {
+        $questionId = intval($_GET['questionId']);
+    }
 
     // GET で受け取った questionId から 質問情報を取得（連想配列）
     $question = getQuestionById($questionId);
