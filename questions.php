@@ -39,9 +39,10 @@ $questions = getQuestion();
     <?php include('includes/header.php'); ?>
     <main>
         <!--エラーメッセージ(削除処理失敗)-->
-    <?php if($delete_question === false): ?>
-    <p>削除できませんでした</p>
-    <?php endif; ?>
+    <?php if($delete_question === false){
+        $err = "削除できませんでした";
+        echo $err;
+    } ?>
         <div class="content_wrap">
             <div class="content">
                 <div class="question_wrap">
