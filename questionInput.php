@@ -7,6 +7,7 @@ include 'function.php';  // 共通の関数ファイル（道具箱）を読み�
 
 // ログインしていない場合はログイン画面へ
 if (!isset($_SESSION['loginId'])) {
+    $_SESSION['page']=$_GET['page'];
     header('Location: index.php');
     exit();
 }
