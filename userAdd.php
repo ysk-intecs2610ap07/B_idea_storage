@@ -26,10 +26,10 @@
                     if (!isset($_SESSION['err'])) {
                         echo "";
                     } elseif ($_SESSION['err'] == 1) {
-                        echo '<div style="color: #f90f0f;">エラー！空欄の項目があります</div>';
+                        echo '<div style="color: #f90f0f;">空欄の項目があります</div>';
                         unset($_SESSION['err']);
                     } elseif ($_SESSION['err'] == 3) {
-                        echo '<div style="color: #f90f0f;">エラー！そのIDは既に使われています</div>';
+                        echo '<div style="color: #f90f0f;">そのIDは既に使われているため、使用できません</div>';
                         unset($_SESSION['err']);
                     } else {
                     }
