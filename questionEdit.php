@@ -1,10 +1,6 @@
 <?php
 session_start();
 include 'function.php';
-$dsn = 'mysql:host=localhost;dbname=ideastock;charset=utf8';
-$user = 'root';
-$password = 'pass';
-
 
 // GETまたはPOSTから質問IDを受け取る
 $questionId = $_GET['questionId'] ?? ($_POST['questionId'] ?? '');
@@ -14,7 +10,7 @@ $page = $_GET['page'] ?? '';
 
   if(!isset($_SESSION['loginId'])){
     $_SESSION['page'] = $page;
-    header('index.php');
+    header('Location:index.php');
     exit();
   }
 
