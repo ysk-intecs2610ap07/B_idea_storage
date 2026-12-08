@@ -17,50 +17,7 @@ session_start();
   //POSTになければGETから取得
   $questionId = $_POST['id'] ?? $_GET['id'] ?? null;
 
-    // 質問IDに紐づく回答一覧を取得する
-    function getAnswersByQuestionId($questionId) {
-
-     try {
-        // DBに接続
-        $db = Connect();
-
-        // SQLを準備
-        $stmt = $db->prepare(
-            "SELECT answer.id, answer.userId, user.name,
-                    answer.answer, answer.date
-             FROM answer
-             INNER JOIN user ON answer.userId = user.id
-             WHERE answer.questionId = :questionId
-             AND answer.deleteFlg = 0
-             ORDER BY answer.date ASC"
-        );
-
-        // パラメータを割り当て
-        $stmt->bindParam(':questionId', $questionId, PDO::PARAM_INT);
-
-        // クエリの実行
-        $stmt->execute();
-
-        // 回答を配列に格納
-        $answers = array();
-
-        // データベースから1行ずつデータを順番に取り出し、データがある間ループを繰り返す
-        while ($row = $stmt->fetch()) {
-
-        // 取り出した1行分のデータを（$answers）の一番後ろに追加していく
-            $answers[] = $row;
-        }
-        // すべてのデータを詰め込んだ配列（$answers）を、関数の呼び出し元に返す
-        return $answers;
-
-    } catch (PDOException $e) {
-
-        // 上の try 処理の中でエラーが起きた場合の処理
-        // エラーが発生した証拠として「false」を関数の呼び出し元に返す
-        return false;
-    }
-}
-
+   
   try {
     // DBに接続
     $db = connect();
@@ -138,37 +95,28 @@ session_start();
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-    <link rel="stylesheet" href="css/common.css">
-  <link rel="stylesheet" href="css/answer_css.css">
-  <p class ="title"><title>回答入力</title></p>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/answer.css">
+<title>回答入力画面 | アイデア倉庫</title>
 </head>
-
 <body>
+    <?php include('includes/header.php'); ?>
+    <main>
+        <div class="content_wrap">
+            <div class="content">
+                <div class="question_wrap">
+    <h2>質問</h2>
+    <div class="q_detail frame01">
+    <div class="name"> <p><?php echo $question['name']; ?></p></div>
+    <div class="cont"><p><?php echo $question['question']; ?></p></div>
+    <div class="date"><p><?php echo $question['date']; ?></p>
+  </div></div>
 
-<main role="main" class="container" style="padding:60px 15px 0">
-
-  <a href="questions.php">アイデア倉庫</a>
-
-  <form action="logout.php" method="post">
-    <p class ="submit_logout">
-      <input type="submit" class="btn btn-primary" value="ログアウト"></p>
-  </form>
-
-  <p class ="title"><h3>質問</h3></p>
-
-  <div class="form-group">
-    <p><?php echo $question['name']; ?></p>
-    <p><?php echo $question['question']; ?></p>
-    <p><?php echo $question['date']; ?></p>
-  </div>
-
-  <p class ="title"><h3>回答一覧</h3></p>
-
-    
-
-<?php
+  
+<?php /*
  // 回答データが取得できているか確認
 if ($answers !== false && !empty($answers)) {
 
@@ -194,22 +142,19 @@ if ($answers !== false && !empty($answers)) {
     // 回答がない場合
     echo "回答がありません";
 }
- ?>
+ */?>
 
-
+  <div class="answer_wrap">
   <form action="answer.php" method="post">
 
     <input type="hidden" name="id"
            value="<?php echo $question['id']; ?>">
-
-    <div class="form-group2">
-      <label>回答</label><br>
-      <textarea name="answer" class="form-control" rows="5"></textarea>
+       <h2>回答を入力</h2>
+      <div class="textarea_wrap">   
+      <textarea name="answer" class="form-control" rows="5" placeholder="ここに回答を入力"></textarea>
     </div>
 
-    <p class ="submit">
-    <input type="submit" class="btn btn-primary" value="登録"></p>
-    
+  <input type="submit" class="btn_01">
     <!-- $errors にメッセージがある場合、更新ボタンの右側に赤字で表示 -->
             <?php if (!empty($errors)): ?>
             <span class="error-message" style="color: red;"><?= implode(' / ', $errors) ?></span>
@@ -219,15 +164,13 @@ if ($answers !== false && !empty($answers)) {
 
   </form>
 
-  <form action="detail.php" method="get">
+  <form action="detail.php" method="get" class="back_wrap">
     <input type="hidden" name="id"
            value="<?php echo $question['id']; ?>">
-
-<p class ="submit">
-    <input type="submit" class="btn btn-primary" value="戻る"></p>
+    <input type="submit" class="btn_02" value="戻る"></p>
   </form>
 
 </main>
-
+<?php include('includes/footer.php'); ?>
 </body>
 </html>
