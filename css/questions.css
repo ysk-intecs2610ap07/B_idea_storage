@@ -5,6 +5,11 @@
 .question_wrap h2 {
     text-align: left;
 }
+.question_head {
+    display: flex;
+    justify-content: space-between;
+    
+}
 .q_detail:not(:last-of-type) {
     margin-bottom: 1em;
 }
