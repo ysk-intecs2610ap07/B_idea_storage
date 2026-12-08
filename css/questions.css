@@ -1,0 +1,35 @@
+@charset "utf-8";
+.question_wrap {
+    margin-bottom: 1em;
+}
+.question_wrap h2 {
+    text-align: left;
+}
+.q_detail:not(:last-of-type) {
+    margin-bottom: 1em;
+}
+.q_detail .name {
+    font-weight: bold;
+    font-size: 110%;
+    margin-bottom: 0.3em;
+}
+.q_detail .cont {
+    font-size: 90%;
+    margin-bottom: 0.6em;
+}
+.q_detail .date {
+    font-size: 80%;
+    margin-bottom: 1em;
+}
+.horizon form:last-of-type {
+    margin-left: 1em;
+}
+.horizon input[type="submit"] {
+    font-size: 80%;
+}
+.horizon .delete {
+    background-color: #FA699E;
+}
+.error {
+    padding-left: 1em;
+}
