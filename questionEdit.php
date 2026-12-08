@@ -7,8 +7,7 @@
 <title>Document</title>
 </head>
 <body>
-    <main>
-       
+    <main>       
         <!-- ここにメインコンテンツ（このコメントは消してください。） -->
     </main>
 </body>
