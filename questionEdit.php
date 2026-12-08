@@ -72,15 +72,18 @@ if (empty($errors)) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="css/reset.css">
 <link rel="stylesheet" href="css/common.css">
-<title>questionEdit</title>
+<link rel="stylesheet" href="css/questionInput.css">
+<title>質問編集画面 | アイデア倉庫</title>
 </head>
 <body>
+      <?php include('includes/header.php'); ?>
     <main>
         <form action="" method="post">
           <input type="hidden" name="questionId" value="<?php echo htmlspecialchars($questionId ?? '', ENT_QUOTES, 'UTF-8'); ?>">
           <div class="form-group">
-            <label>質問を編集する</label><br>
+            <h2>質問を編集する</h2><br>
             <!-- テキストエリアには現在の $question（エラー時は $originalQuestion に戻った値）を表示 -->
 <textarea name="question" class="form-control" rows="5">
 <?= $question ?>
@@ -95,11 +98,11 @@ if (empty($errors)) {
           </div>
         </form>
         <!-- 前の画面へ戻るフォーム -->
-        <form action="detail.php" method="get">        
-          <input type="submit" class="btn btn-primary" value="戻る">
+        <form action="detail.php" method="get" class="back_wrap">        
+          <input type="submit" class="btn btn-primary" value="戻る" class="btn_02">
         </form>
         <hr>
     </main>
-
+    <?php include('includes/footer.php'); ?>
 </body>
 </html>
