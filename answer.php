@@ -15,7 +15,7 @@ session_start();
   // 質問IDを取得
   //POSTでIDが送られたらPOSTから取得
   //POSTになければGETから取得
-  $questionId = $_POST['id'] ?? $_GET['id'] ?? null;
+  $questionId = $_POST['questionId'] ?? $_GET['questionId'] ?? null;
 
    
   try {
@@ -47,7 +47,7 @@ session_start();
 
     // ログインユーザーIDを取得
     //一旦１でやってみる
-    $userId = $_SESSION['id'];
+    $userId = $_SESSION['loginId'];
     /*$userId = 1;*/
 
     // 回答を登録
@@ -64,20 +64,21 @@ session_start();
   }
     }
     // 質問情報を取得
-    $stmt = $db->prepare("
-      SELECT question.*, user.name
-      FROM question
-      JOIN user ON question.userId = user.id
-      WHERE question.id = :id");
+    // $stmt = $db->prepare("
+    //   SELECT question.*, user.name
+    //   FROM question
+    //   JOIN user ON question.userId = user.id
+    //   WHERE question.id = :id");
 
-    // パラメータを割り当て
-    $stmt->bindParam(':id', $questionId, PDO::PARAM_INT);
+    // // パラメータを割り当て
+    // $stmt->bindParam(':id', $questionId, PDO::PARAM_INT);
 
-    // クエリの実行
-    $stmt->execute();
+    // // クエリの実行
+    // $stmt->execute();
 
     // 質問情報を取得
-    $question = $stmt->fetch();
+    // $question = $stmt->fetch();
+    $question = getQuestionById($questionId);
 
     // 質問に紐づくすべての回答データを別関数から取得
      $answers = getAnswersByQuestionId($questionId);

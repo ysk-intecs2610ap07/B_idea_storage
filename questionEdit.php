@@ -11,13 +11,13 @@ $questionId = $_GET['questionId'] ?? ($_POST['questionId'] ?? '');
 $questionText = $_GET['question'] ?? '';
 $page = $_GET['page'] ?? '';
 
-/*
+
   if(!isset($_SESSION['loginId'])){
     $_SESSION['page'] = $page;
     header('index.php');
     exit();
   }
-*/
+
 
 //var_dump([$PostQuestionId],
 //[$PostQuestionText]);
