@@ -51,8 +51,9 @@
 .horizon .delete {
     background-color: #FA699E;
 }
-.error {
-    padding-left: 1em;
+.back {
+    display: flex;
+    justify-content: flex-end;
 }
 .error {
     padding-left: 1em;
