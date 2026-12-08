@@ -39,57 +39,69 @@ if (isset($_SESSION['loginId'])) {
 
 <!DOCTYPE html>
 <html lang="ja">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/common.css">
-  <link rel="stylesheet" href="css/index.css">
-  <title>ログイン</title>
+  <link rel="stylesheet" href="css/index_userAdd.css">
+  <title>ログイン画面 | アイデア倉庫</title>
 </head>
 
 <body>
+  <?php
+  include "includes/header.php"; 
+  ?>
   <main>
-    <p><a href="mokuzi.php">目次</a></p>
-    <p><a href="questions.php">アイデア倉庫</a></p>
+    <div class="content_wrap">
+      <div class="content">
+        <h2>ログイン画面</h2>
 
-    <form action="index.php" method="post">
-      <h2>ログイン画面</h2>
-
-      <?php
-      //   エラー判定
-      if (!isset($_SESSION['err'])) {
-        echo "";
-      } elseif ($_SESSION['err'] == 1) {
-        echo '<div style="color: #f90f0f;">IDもしくはパスワードが間違っています</div>';
-        unset($_SESSION['err']);
-      } elseif ($_SESSION['err'] == 2) {
-        echo '<div style="color: #f90f0f;">登録済みです。ログインしてください</div>';
-        unset($_SESSION['err']);
-      } elseif ($_SESSION['err'] == 4) {
-        echo '<div style="color: #0f94f9;">利用者登録に成功しました。ログインしてください</div>';
-        unset($_SESSION['err']);
-      } else {
-      }
-      ?><br>
-      <div class="inputs">
-        <div class="input">
-          <label>利用者ID</label>
-          <input type="text" id="userId" name="userId">
+        <div class="error">
+          <?php
+          //   エラー判定
+          if (!isset($_SESSION['err'])) {
+            echo "";
+          } elseif ($_SESSION['err'] == 1) {
+            echo "IDもしくはパスワードが間違っています";
+            unset($_SESSION['err']);
+          } elseif ($_SESSION['err'] == 2) {
+            echo "登録済みです。ログインしてください";
+            unset($_SESSION['err']);
+          } elseif ($_SESSION['err'] == 4) {
+            echo "利用者登録に成功しました。ログインしてください";
+            unset($_SESSION['err']);
+          } else {
+          }
+          ?>
         </div>
-        <div class="input">
-          <label>パスワード</label>
-          <input type="password" id="userPw" name="userPw">
+
+        <div class="first_form">
+          <form action="index.php" method="post">
+            <div>
+              <label for="userId">利用者ID</label>
+              <input type="text" id="userId" name="userId">
+            </div>
+            <div>
+              <label for="userPw">パスワード</label>
+              <input type="password" id="userPw" name="userPw">
+            </div>
+            <div>
+              <input type="submit" value="ログイン" class="btn_01">
+            </div>
+          </form>
+        </div>
+        <div class="second_form">
+          <form action="userAdd.php" method="$_GET">
+            <input type="submit" value="新規登録画面へ" class="btn_01">
+          </form>
         </div>
       </div>
-      <br>
-      <input type="submit" class="btn" value="ログイン">
-    </form>
-
-    <form action="userAdd.php" method="get">
-      <input type="submit" class="btn" value="新規登録画面へ">
-    </form>
+    </div>
   </main>
+  <?php
+  include "includes/footer.php"; 
+  ?>
 </body>
 
 </html>

@@ -132,19 +132,42 @@ function addQuestion($userId, $question)
     }
 }
 
-// 質問と紐づく回答を論理削除する（排他制御？？）
-// function deleteQuestion($questionId) {
-// }
+    // 質問と紐づく回答を論理削除する（排他制御の処理も時間があれば対応する）
+    function deleteQuestion($questionId) {
+        try {
+            // DBに接続
+            $db = Connect();
 
-// 質問IDに紐づく質問情報を取得する
-function getQuestionById($questionId)
-{
-    try {
-        // DBに接続
-        $db = Connect();
-        // プリペアドステートメントを作成
-        $stmt = $db->prepare(
-            "SELECT question.id, question.userId, user.name, question.question, question.date
+            // 質問を論理削除する
+            // プリペアドステートメントを作成
+            $stmtQuestion = $db->prepare("UPDATE question SET deleteFlg = 1 WHERE id = :questionId");
+            // パラメータを割り当て
+            $stmtQuestion->bindParam(':questionId', $questionId, PDO::PARAM_INT);
+            // クエリの実行
+            $stmtQuestion->execute();
+
+            // 質問に紐づく回答を論理削除する
+            // プリペアドステートメントを作成
+            $stmtAnswer = $db->prepare("UPDATE answer SET deleteFlg = 1 WHERE questionId = :questionId");
+            // パラメータを割り当て
+            $stmtAnswer->bindParam(':questionId', $questionId, PDO::PARAM_INT);
+            // クエリの実行
+            $stmtAnswer->execute();
+
+            return true;
+        } catch (PDOException $e) {
+            return false;
+        }
+    }
+
+    // 質問IDに紐づく質問情報を取得する
+    function getQuestionById($questionId) {
+        try {
+            // DBに接続
+            $db = Connect();
+            // プリペアドステートメントを作成
+            $stmt = $db->prepare(
+                "SELECT question.id, question.userId, user.name, question.question, question.date
                  FROM question
                  INNER JOIN user ON question.userId = user.id
                  WHERE question.id = :questionId AND question.deleteFlg = 0"
@@ -161,31 +184,56 @@ function getQuestionById($questionId)
     }
 }
 
-// 質問IDに紐づく回答情報を取得する
-// function getAnswersByQuestionId($questionId) {
-// }
+    // 質問IDに紐づく回答情報を取得する
+    function getAnswersByQuestionId($questionId) {
+        try {
+            // DBに接続
+            $db = Connect();
+            // プリペアドステートメントを作成
+            $stmt = $db->prepare(
+                "SELECT answer.id, answer.questionId, answer.userId, user.name, answer.answer, answer.date
+                 FROM answer
+                 INNER JOIN user ON answer.userId = user.id
+                 WHERE answer.questionId = :questionId AND answer.deleteFlg = 0
+                 ORDER BY answer.date DESC, answer.id ASC"
+            );
+            // パラメータを割り当て
+            $stmt->bindParam(':questionId', $questionId, PDO::PARAM_INT);
+            // クエリの実行
+            $stmt->execute();
 
-// 回答をDBに登録する
-function addAnswer($userId, $questionid, $answer)
-{
-    try {
-        // DBに接続
-        $db = Connect();
-        // 登録時点の日時を取得
-        $date = date('Y-m-d H:i:s');
-        // プリペアドステートメントを作成
-        $stmt = $db->prepare("INSERT INTO answer (questionId, userId, answer, date, deleteFlg) VALUES (:questionId, :userId, :answer, :date, 0)");
-        // パラメータを割り当て
-        $stmt->bindParam(':questionId', $questionid, PDO::PARAM_INT);
-        $stmt->bindParam(':userId', $userId, PDO::PARAM_INT);
-        $stmt->bindParam(':answer', $answer, PDO::PARAM_STR);
-        $stmt->bindParam(':date', $date, PDO::PARAM_STR);
-        // クエリの実行
-        return $stmt->execute();
-    } catch (PDOException $e) {
-        return false;
+            // 1件ずつ取得して2次元連想配列に格納
+            $answers = array();
+            while ($row = $stmt->fetch()) {
+                $answers[] = $row;
+            }
+            return $answers;
+        } catch (PDOException $e) {
+            return false;
+        }
     }
-}
+
+    // 回答をDBに登録する
+    function addAnswer($userId, $questionid, $answer) {
+        try {
+            // DBに接続
+            $db = Connect();
+            // 登録時点の日時を取得
+            $date = date('Y-m-d H:i:s');
+            // プリペアドステートメントを作成
+            $stmt = $db->prepare("INSERT INTO answer (questionId, userId, answer, date, deleteFlg) VALUES (:questionId, :userId, :answer, :date, 0)");
+            // パラメータを割り当て
+            $stmt->bindParam(':questionId', $questionid, PDO::PARAM_INT);
+            $stmt->bindParam(':userId', $userId, PDO::PARAM_INT);
+            $stmt->bindParam(':answer', $answer, PDO::PARAM_STR);
+            $stmt->bindParam(':date', $date, PDO::PARAM_STR);
+            // クエリの実行
+            return $stmt->execute();
+        } catch (PDOException $e) {
+            return false;
+        }
+    }
+
 
 // 質問IDに紐づく質問内容を更新する
 function updateQuestion($questionId, $question)
@@ -205,43 +253,71 @@ function updateQuestion($questionId, $question)
     }
 }
 
-// 質問IDに紐づく回答一覧を取得する
-// function getAnswers($questionId) {
-// }
+    // 質問IDに紐づく回答一覧を取得する
+    function getAnswers($questionId) {
+        try {
+            // DBに接続
+            $db = Connect();
+            // プリペアドステートメントを作成
+            $stmt = $db->prepare(
+                "SELECT answer.id, answer.questionId, answer.userId, user.name, answer.answer, answer.date
+                 FROM answer
+                 INNER JOIN user ON answer.userId = user.id
+                 WHERE answer.questionId = :questionId AND answer.deleteFlg = 0
+                 ORDER BY answer.date DESC, answer.id ASC"
+            );
+            // パラメータを割り当て
+            $stmt->bindParam(':questionId', $questionId, PDO::PARAM_INT);
+            // クエリの実行
+            $stmt->execute();
 
-// 回答IDに紐づく回答を論理削除する
-function deleteAnswer($answerId)
-{
-    try {
-        // DBに接続
-        $db = Connect();
-        // プリペアドステートメントを作成
-        $stmt = $db->prepare("UPDATE answer SET deleteFlg = 1 WHERE id = :answerId");
-        // パラメータを割り当て
-        $stmt->bindParam(':answerId', $answerId, PDO::PARAM_INT);
-        // クエリの実行
-        return $stmt->execute();
-    } catch (PDOException $e) {
-        return false;
+            // 1件ずつ取得して2次元連想配列に格納
+            $answers = array();
+            while ($row = $stmt->fetch()) {
+                $answers[] = $row;
+            }
+            // 該当なしなら$answersは空配列のまま
+            return $answers;
+        } catch (PDOException $e) {
+            return array();
+        }
     }
-}
 
-// loginId から userID を取得
-function getUserId($loginId)
-{
-    try {
-        // DBに接続
-        $db = Connect();
-        // プリペアドステートメントを作成
-        $stmt = $db->prepare("SELECT id FROM user WHERE loginId = :loginId");
-        // パラメータを割り当て
-        $stmt->bindParam(':loginId', $loginId, PDO::PARAM_STR);
-        // クエリの実行
-        $stmt->execute();
-
-        // userテーブルのidで返す、未登録のとき false で返す
-        return $stmt->fetch()['id'];
-    } catch (PDOException $e) {
-        return false;
+    // 回答IDに紐づく回答を論理削除する
+    function deleteAnswer($answerId) {
+        try {
+            // DBに接続
+            $db = Connect();
+            // プリペアドステートメントを作成
+            $stmt = $db->prepare("UPDATE answer SET deleteFlg = 1 WHERE id = :answerId");
+            // パラメータを割り当て
+            $stmt->bindParam(':answerId', $answerId, PDO::PARAM_INT);
+            // クエリの実行
+            return $stmt->execute();
+        } catch (PDOException $e) {
+            return false;
+        }
     }
-}
+
+    // loginId から userID を取得
+    function getUserId($loginId) {
+        try {
+            // DBに接続
+            $db = Connect();
+            // プリペアドステートメントを作成
+            $stmt = $db->prepare("SELECT id FROM user WHERE loginId = :loginId");
+            // パラメータを割り当て
+            $stmt->bindParam(':loginId', $loginId, PDO::PARAM_STR);
+            // クエリの実行
+            $stmt->execute();
+
+            // 1列目の値を直接取得（未登録時は false が返る）
+            $id = $stmt->fetchColumn();
+
+            // 取得できた場合は int にキャスト、未登録なら false を返す
+            return $id !== false ? (int)$id : false;
+        } catch (PDOException $e) {
+            return false;
+        }
+    }
+?>
