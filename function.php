@@ -207,6 +207,9 @@
             while ($row = $stmt->fetch()) {
                 $answers[] = $row;
             }
+            if (empty($answers)) {
+                return false;
+            }
             return $answers;
         } catch (PDOException $e) {
             return false;
