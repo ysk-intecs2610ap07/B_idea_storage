@@ -15,7 +15,8 @@ if (!isset($_SESSION['loginId'])){
 // 質問IDを取得
 //POSTでIDが送られたらPOSTから取得
 //POSTになければGETから取得
-$questionId = $_POST['questionId'] ?? $_GET['questionId'] ?? null;
+$questionId = $_POST['questionId'] ?? $_GET['questionId'] ?? $_SESSION['questionId'] ?? null;
+ unset($_SESSION['questionId']);
 
 // 回答登録処理
 if (isset($_POST['answer'])) {
