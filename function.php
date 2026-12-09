@@ -106,6 +106,39 @@
         }
     }
 
+    // 有効な質問一覧情報を取得する
+    function getQuestionLimit($displayCount) {
+        try {
+            // DBに接続
+            $db = Connect();
+            // プリペアドステートメントを作成
+            $stmt = $db->prepare(
+                "SELECT question.id, question.userId, user.name, question.question, question.date
+                 FROM question
+                 INNER JOIN user ON question.userId = user.id
+                 WHERE question.deleteFlg = 0
+                 ORDER BY question.date DESC, question.id ASC
+                 LIMIT :page, :displayCount"
+            );
+            $page = 1;
+            // パラメータを割り当て
+            $page = ($page - 1) * $displayCount;
+            $stmt->bindParam(':page', $userId, PDO::PARAM_INT);
+            $stmt->bindParam(':displayCount', $displayCount, PDO::PARAM_INT);
+            // クエリの実行
+            $stmt->execute();
+
+            // 1件ずつ取得して2次元連想配列に格納
+            $questions = array();
+            while ($row = $stmt->fetch()) {
+                $questions[] = $row;
+            }
+            return $questions;
+        } catch (PDOException $e) {
+            return false;
+        }
+    }
+
     // 質問をDBに登録
     function addQuestion($userId, $question) {
         try {
