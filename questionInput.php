@@ -2,7 +2,7 @@
 session_start();  // セッション開始
 
 
-include 'function.php';  // 共通の関数ファイル（道具箱）を読み込む
+include 'function.php';  // 共通の関数ファイルを読み込む
 
 
 // ログインしていない場合はログイン画面へ
@@ -14,10 +14,10 @@ if (!isset($_SESSION['loginId'])) {
 
 
 $err = '';       // エラーメッセージ
-$question = '';  // 入力された質問（エラー時に画面に残す）
+$question = '';  // 入力された質問
 
 
-// 登録ボタンが押されたとき（質問が送られてきたとき）
+// 登録ボタンが押されたとき
 if (isset($_POST['question'])) {
     $question = $_POST['question'];
 
@@ -29,7 +29,7 @@ if (isset($_POST['question'])) {
     } elseif (mb_strlen($question) > 256) {
         $err = '登録できません';
     } else {
-        // 道具箱の関数で質問を登録する
+        // 関数で質問を登録する
         if (addQuestion($userId, $question)) {
             // 登録できたら質問一覧画面へ
             header('Location: questions.php');
