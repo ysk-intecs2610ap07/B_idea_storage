@@ -2,8 +2,8 @@
     session_start();
     include('function.php');
 
-    if (isset($_POST['asnswerId'])) {
-        deleteAnswer(intval($_POST['asnswerId']));
+    if (isset($_POST['answerId'])) {
+        deleteAnswer(intval($_POST['answerId']));
     }
 
     // セッション内の loginId から userIDを取得
@@ -16,20 +16,28 @@
 
     $userId = getUserId($loginId); // userId をセッションから取得
 
-    // セッション内 または GET から questionId を取得
-    $questionId = 0;
+    // セッション内、GET、POST から questionId を取得
+    $questionId = null;
     if (isset($_SESSION['questionId'])) {
         $questionId = intval($_SESSION['questionId']);
     } 
     if (isset($_GET['questionId'])) {
         $questionId = intval($_GET['questionId']);
     }
+    if (isset($_POST['questionId'])) {
+        $questionId = intval($_POST['questionId']);
+    }
+
+    // セッションに questionId をセット
+    $_SESSION['questionId'] = $questionId;
 
     // GET で受け取った questionId から 質問情報を取得（連想配列）
     $question = getQuestionById($questionId);
 
     // GET で受け取った questionId に紐づく 回答情報を取得（2次元連想配列）
     $answers = getAnswersByQuestionId($questionId);
+
+    var_dump($_SESSION['questionId']);
 ?>
 <!DOCTYPE html>
 <html lang="ja">
@@ -39,7 +47,7 @@
 <link rel="stylesheet" href="css/reset.css">
 <link rel="stylesheet" href="css/common.css">
 <link rel="stylesheet" href="css/detail.css">
-<title>Document</title>
+<title>質問詳細画面 | アイデア倉庫</title>
 </head>
 <body>
     <?php include('includes/header.php'); ?>
@@ -50,10 +58,12 @@
                     <h2>質問</h2>
                     <div class="q_detail frame01">
                         <!-- 質問詳細 -->
-                        <?php if (!empty($question)): ?>
+                        <?php if (!empty($question)):
+                            $questionDate = $question['date'];
+                        ?>
                         <div class="name"><?php echo $question['name']; ?></div>
                         <div class="cont"><?php echo $question['question']; ?></div>
-                        <div class="date"><?php echo $question['date']; ?></div>
+                        <div class="date"><?php echo date('Y/m/d H:i', strtotime($questionDate)); ?></div>
                         <div class="horizon">
                             <form action="answer.php" method="GET">
                                 <!-- 回答ボタン -->
@@ -61,7 +71,7 @@
                                 <input type="hidden" name="page" value="answer.php">
                                 <input type="submit" value="回答" class="btn_01">
                             </form>
-                            <?php if (empty($answers)): ?>
+                            <?php if (empty($answers) && $userId === $question['userId']): ?>
                             <form action="questionEdit.php" method="GET">
                                 <!-- 編集ボタン -->
                                 <input type="hidden" name="questionId" value="<?php echo $questionId; ?>">
@@ -93,7 +103,8 @@
                         <?php if ($userId === $answer['userId']): ?>
                         <div class="horizon">
                             <form action="detail.php" method="POST">
-                                <input type="hidden" name="asnswerId" value="<?php echo $answer['id']; ?>">
+                                <input type="hidden" name="questionId" value="<?php echo $question['id']; ?>">
+                                <input type="hidden" name="answerId" value="<?php echo $answer['id']; ?>">
                                 <input type="submit" value="削除" class="btn_01 delete">
                             </form>
                         </div>
