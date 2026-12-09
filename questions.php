@@ -72,7 +72,8 @@ $questions = getQuestion();
                     <div class="q_detail frame01">
                         <div class="name"><?php echo $question['name']; ?></div>
                         <div class="cont"><?php echo $question['question']; ?></div>
-                        <div class="date"><?php echo $question['date']; ?></div>
+                        <div class="date"><?php $questionDate = $question['date'];
+                        echo date('Y/m/d H:i', strtotime($questionDate)); ?></div>
                         <div class="horizon">
                             <!--詳細ボタン |D 質問ID questionId hidden |D 詳細 '' submit |D 質問詳細画面 detail.php GET-->
                             <form action="detail.php" method="GET">
