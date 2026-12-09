@@ -44,14 +44,15 @@ $questions = getQuestion();
                     <div class="question_head">
                         <div>
                             <h2>質問一覧</h2>
-                            <!--エラーメッセージ(削除処理失敗)-->
                             <?php
+                            //エラーメッセージ(削除処理失敗)
                                 if($delete_question === false) {
                                     echo '<div class="error">';
                                     $err = "削除できません";
                                     echo $err;
                                     echo '</div>';
                                 }
+                            //エラーメッセージ(削除成功)
                                 if($delete_question === true) {
                                     echo '<div class="error">';
                                     $err = "削除しました";
