@@ -29,15 +29,20 @@ if ($questionId !== '') {
 // フォームに表示する初期値（最初は元の投稿内容）
 $question = $originalQuestion;
 
+$loginId = $_SESSION['loginId'];
+$loginIdCheck = getUserId($loginId);
+$userIdCheck = $questionData['userId']; 
+
 $errors = [];
 
 // フォームが送信されたときの処理
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   // 値を受け取る（未送信の場合は空文字にする）
   $question = $_POST['question'] ?? '';
-
+if  ($loginIdCheck !== $userIdCheck)
+    $errors[] = '編集は投稿者本人のみ実行できます。';
   // 空白チェック（前後の全角・半角スペースを除去して空かどうか判定）
-  if (trim(mb_convert_kana($question, 's', 'UTF-8')) === '') {
+  else if (trim(mb_convert_kana($question, 's', 'UTF-8')) === '') {
     $errors[] = 'テキストエリアが空白です。内容を入力してください。';
     // 更新処理は行わず、元の投稿内容に戻す
     $question = $originalQuestion;
