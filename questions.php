@@ -43,6 +43,7 @@ $questions = getQuestion();
         $err = "削除できませんでした";
         echo $err;
     } ?>
+    <a href="confirmationPass.php">登録情報の変更</a>
         <div class="content_wrap">
             <div class="content">
                 <div class="question_wrap">
