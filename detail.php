@@ -2,8 +2,9 @@
     session_start();
     include('function.php');
 
+    $deleteAnswer = null;
     if (isset($_POST['answerId'])) {
-        deleteAnswer(intval($_POST['answerId']));
+        $deleteAnswer = deleteAnswer(intval($_POST['answerId']));
     }
 
     // セッション内の loginId から userIDを取得
@@ -36,8 +37,6 @@
 
     // GET で受け取った questionId に紐づく 回答情報を取得（2次元連想配列）
     $answers = getAnswersByQuestionId($questionId);
-
-    var_dump($_SESSION['questionId']);
 ?>
 <!DOCTYPE html>
 <html lang="ja">
@@ -55,7 +54,16 @@
         <div class="content_wrap">
             <div class="content">
                 <div class="question_wrap">
-                    <h2>質問</h2>
+                    <div class="question_head">
+                        <h2>質問</h2>
+                        <?php
+                            if ($deleteAnswer === true) {
+                                echo '<div class="error">回答が削除されました。</div>';
+                            } elseif ($deleteAnswer === false) {
+                                echo '<div class="error">回答が削除できませんでした。</div>';
+                            }
+                        ?>
+                    </div>
                     <div class="q_detail frame01">
                         <!-- 質問詳細 -->
                         <?php if (!empty($question)):

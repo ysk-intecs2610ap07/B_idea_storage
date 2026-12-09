@@ -288,10 +288,19 @@
             $db = Connect();
             // プリペアドステートメントを作成
             $stmt = $db->prepare("UPDATE answer SET deleteFlg = 1 WHERE id = :answerId");
+
             // パラメータを割り当て
             $stmt->bindParam(':answerId', $answerId, PDO::PARAM_INT);
+
             // クエリの実行
-            return $stmt->execute();
+            $stmt->execute();
+
+            // 対象の回答IDが存在しなかった（更新行数が0だった）場合は false を返す
+            if ($stmt->rowCount() === 0) {
+                return false;
+            }
+
+            return true;
         } catch (PDOException $e) {
             return false;
         }
