@@ -44,7 +44,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="css/reset.css">
-<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/common.css?202612092019">
 <link rel="stylesheet" href="css/detail.css">
 <title>質問詳細画面 | アイデア倉庫</title>
 </head>
@@ -110,11 +110,17 @@
                         <div class="date"><?php echo $answer['date']; ?></div>
                         <?php if ($userId === $answer['userId']): ?>
                         <div class="horizon">
-                            <form action="detail.php" method="POST">
-                                <input type="hidden" name="questionId" value="<?php echo $question['id']; ?>">
-                                <input type="hidden" name="answerId" value="<?php echo $answer['id']; ?>">
-                                <input type="submit" value="削除" class="btn_01 delete">
-                            </form>
+                            <?php $aId = $answer['id'] ?>
+                            <button class="btn_confirm" type="button" onclick="document.getElementById('confirm_<?php echo $aId; ?>').showModal()">削除</button>
+                            <dialog id="confirm_<?php echo $aId; ?>" class="confirm_dialog">
+                                <p>本当に削除しますか？</p>
+                                <form action="detail.php" method="POST">
+                                    <input type="hidden" name="questionId" value="<?php echo $question['id']; ?>">
+                                    <input type="hidden" name="answerId" value="<?php echo $aId; ?>">
+                                    <button class="btn_confirm" type="button" onclick="document.getElementById('confirm_<?php echo $aId; ?>').close()">いいえ</button>
+                                    <input type="submit" value="削除" class="btn_01 delete">
+                                </form>
+                            </dialog>
                         </div>
                         <?php endif; ?>
                     </div>
