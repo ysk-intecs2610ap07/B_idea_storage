@@ -7,11 +7,7 @@
 }
 .question_head {
     display: flex;
-    justify-content: space-between;
-    
-}
-.q_detail:not(:last-of-type) {
-    margin-bottom: 1em;
+    justify-content: flex-start;
 }
 .q_detail .name {
     font-weight: bold;
@@ -24,7 +20,32 @@
 }
 .q_detail .date {
     font-size: 80%;
+}
+.a_detail .name {
+    font-weight: bold;
+    font-size: 110%;
+    margin-bottom: 0.3em;
+}
+.a_detail .cont {
+    font-size: 90%;
+    margin-bottom: 0.6em;
+}
+.a_detail .date {
+    font-size: 80%;
+}
+.a_detail:not(:last-of-type) {
     margin-bottom: 1em;
+}
+
+.answer_wrap h2 {
+    text-align: left;
+}
+.answer_wrap {
+    width: 94%;
+    margin-left: auto;
+}
+.textarea_wrap {
+    margin-bottom: 2em;
 }
 .horizon form:last-of-type {
     margin-left: 1em;
@@ -35,12 +56,12 @@
 .horizon .delete {
     background-color: #FA699E;
 }
-.question_head > div {
+.back {
     display: flex;
-    justify-content: flex-start;
+    justify-content: flex-end;
 }
 .error {
     font-size: 90%;
-    padding-left: 1em;
     padding-top: 0.5em;
+    padding-left: 1em;
 }
