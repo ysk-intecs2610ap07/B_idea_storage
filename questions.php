@@ -38,16 +38,29 @@ $questions = getQuestion();
 <body>
     <?php include('includes/header.php'); ?>
     <main>
-        <!--エラーメッセージ(削除処理失敗)-->
-    <?php if($delete_question === false){
-        $err = "削除できませんでした";
-        echo $err;
-    } ?>
         <div class="content_wrap">
             <div class="content">
                 <div class="question_wrap">
                     <div class="question_head">
-                        <h2>質問一覧</h2>
+                        <div>
+                            <h2>質問一覧</h2>
+                            <?php
+                            //エラーメッセージ(削除処理失敗)
+                                if($delete_question === false) {
+                                    echo '<div class="error">';
+                                    $err = "削除できません";
+                                    echo $err;
+                                    echo '</div>';
+                                }
+                            //エラーメッセージ(削除成功)
+                                if($delete_question === true) {
+                                    echo '<div class="error">';
+                                    $err = "削除しました";
+                                    echo $err;
+                                    echo '</div>';
+                                }
+                            ?>
+                        </div>
                         <!--質問ボタン |B ページ page hidden |B 質問 '' submit |B 質問入力画面 questionInput.php GET-->
                         <form action=questionInput.php method="GET">
                             <input type="hidden" name="page" value="questionInput.php">
