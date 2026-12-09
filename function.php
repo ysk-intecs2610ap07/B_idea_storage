@@ -131,25 +131,31 @@
         try {
             // DBに接続
             $db = Connect();
+            $db->beginTransaction();
 
             // 質問を論理削除する
-            // プリペアドステートメントを作成
             $stmtQuestion = $db->prepare("UPDATE question SET deleteFlg = 1 WHERE id = :questionId");
-            // パラメータを割り当て
             $stmtQuestion->bindParam(':questionId', $questionId, PDO::PARAM_INT);
-            // クエリの実行
             $stmtQuestion->execute();
 
+            // 対象の質問IDが存在しなかった（更新行数が0だった）場合は false を返す
+            if ($stmtQuestion->rowCount() === 0) {
+                $db->rollBack();
+                return false;
+            }
+
             // 質問に紐づく回答を論理削除する
-            // プリペアドステートメントを作成
             $stmtAnswer = $db->prepare("UPDATE answer SET deleteFlg = 1 WHERE questionId = :questionId");
-            // パラメータを割り当て
             $stmtAnswer->bindParam(':questionId', $questionId, PDO::PARAM_INT);
-            // クエリの実行
             $stmtAnswer->execute();
 
+            $db->commit();
             return true;
+
         } catch (PDOException $e) {
+            if (isset($db) && $db->inTransaction()) {
+                $db->rollBack();
+            }
             return false;
         }
     }
