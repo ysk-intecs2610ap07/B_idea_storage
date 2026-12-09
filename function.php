@@ -207,6 +207,9 @@
             while ($row = $stmt->fetch()) {
                 $answers[] = $row;
             }
+            if (empty($answers)) {
+                return false;
+            }
             return $answers;
         } catch (PDOException $e) {
             return false;
@@ -323,6 +326,26 @@
 
             // 取得できた場合は int にキャスト、未登録なら false を返す
             return $id !== false ? (int)$id : false;
+        } catch (PDOException $e) {
+            return false;
+        }
+    }
+
+    // loginId から id と 表示名を取得
+    function getUserInfoByLoginId($loginId) {
+        try {
+            // DBに接続
+            $db = Connect();
+            // プリペアドステートメントを作成
+            $stmt = $db->prepare("SELECT id, name FROM user WHERE loginId = :loginId");
+            // パラメータを割り当て
+            $stmt->bindParam(':loginId', $loginId, PDO::PARAM_STR);
+            // クエリの実行
+            $stmt->execute();
+
+            // 連想配列で返却
+            return $stmt->fetch();
+
         } catch (PDOException $e) {
             return false;
         }
