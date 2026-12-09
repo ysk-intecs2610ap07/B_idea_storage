@@ -17,7 +17,7 @@ $page = $_GET['page'] ?? '';
 
 //var_dump([$PostQuestionId],
 //[$PostQuestionText]);
-
+$questionData = [];
 // DBから元の質問データを取得
 $originalQuestion = '';
 if ($questionId !== '') {
@@ -29,9 +29,14 @@ if ($questionId !== '') {
 // フォームに表示する初期値（最初は元の投稿内容）
 $question = $originalQuestion;
 
+$userIdCheck = 0;
+
 $loginId = $_SESSION['loginId'];
 $loginIdCheck = getUserId($loginId);
-$userIdCheck = $questionData['userId']; 
+
+if(!empty($questionData)){
+    $userIdCheck = $questionData['userId']; 
+}
 
 $errors = [];
 
