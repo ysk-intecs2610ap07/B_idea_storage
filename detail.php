@@ -70,7 +70,7 @@
                             $questionDate = $question['date'];
                         ?>
                         <div class="name"><?php echo $question['name']; ?></div>
-                        <div class="cont"><?php echo $question['question']; ?></div>
+                        <div class="cont"><?php echo nl2br($question['question']); ?></div>
                         <div class="date"><?php echo date('Y/m/d H:i', strtotime($questionDate)); ?></div>
                         <div class="horizon">
                             <form action="answer.php" method="GET">
@@ -103,11 +103,14 @@
                     <!-- 回答一覧 -->
                     <h2>回答</h2>
                     <!-- 回答詳細 -->
-                    <?php foreach ($answers as $answer): ?>
+                    <?php
+                        foreach ($answers as $answer):
+                        $answerDate = $answer['date'];
+                    ?>
                     <div class="a_detail frame01">
                         <div class="name"><?php echo $answer['name']; ?></div>
-                        <div class="cont"><?php echo $answer['answer']; ?></div>
-                        <div class="date"><?php echo $answer['date']; ?></div>
+                        <div class="cont"><?php echo nl2br($answer['answer']); ?></div>
+                        <div class="date"><?php echo date('Y/m/d H:i', strtotime($answerDate)); ?></div>
                         <?php if ($userId === $answer['userId']): ?>
                         <div class="horizon">
                             <form action="detail.php" method="POST">
