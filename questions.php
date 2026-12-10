@@ -88,16 +88,27 @@ $questions = getQuestionLimit($pageNum, $displayCount);
                             <!-- 【投稿者】 -->
                             <div class="name"><?php echo $question['name']; ?></div>
                             <!-- 【質問文】 -->
-                            <div class="cont"><?php echo nl2br($question['question']); ?></div>
-                            <!--【解答件数】-->
-                            <div><?php $questionId = $question['id'];
-                                    $answer = getAnswers($questionId);
-                                    $answer_counter = count($answer);
-                                    echo $answer_counter; ?></div>
+                            <div class="cont"><?php 
+                            $question_text = $question['question'];
+                            $question_text = mb_substr($question_text, 0, 100, "UTF-8");
+                            echo nl2br($question_text);
+                            if(mb_strlen($question_text,'UTF-8') === 100){
+                                echo "...";
+                            }
+                            // echo nl2br($question['question']); 
+                            ?></div>
                             <!--【日付】-->
                             <div class="date"><?php $questionDate = $question['date'];
                                                 echo date('Y/m/d H:i', strtotime($questionDate)); ?></div>
                             <div class="horizon">
+                                <!--【解答件数】-->
+                            <div><?php $questionId = $question['id'];
+                                    $answer = getAnswers($questionId);
+                                    $answer_counter = count($answer);
+                                    if($answer_counter >= 1){
+                                        echo $answer_counter ."件の回答";
+                                    }
+                                    ?></div>
                                 <!--詳細ボタン |D 質問ID questionId hidden |D 詳細 '' submit |D 質問詳細画面 detail.php GET-->
                                 <form action="detail.php" method="GET">
                                     <input type="hidden" name="questionId" value="<?php echo $question['id']; ?>">
