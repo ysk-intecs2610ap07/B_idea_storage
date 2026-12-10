@@ -40,14 +40,16 @@ $questions = getQuestionLimit($pageNum, $displayCount);
 ?>
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="css/reset.css">
-<link rel="stylesheet" href="css/common.css?20261210">
-<link rel="stylesheet" href="css/questions.css?20261210">
-<title>質問一覧画面 | アイデア倉庫</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/common.css?20261210">
+    <link rel="stylesheet" href="css/questions.css?20261210">
+    <title>質問一覧画面 | アイデア倉庫</title>
 </head>
+
 <body>
     <?php include('includes/header.php'); ?>
     <main>
@@ -59,19 +61,19 @@ $questions = getQuestionLimit($pageNum, $displayCount);
                             <h2>質問一覧</h2>
                             <?php
                             //エラーメッセージ(削除処理失敗)
-                                if($delete_question === false) {
-                                    echo '<div class="error">';
-                                    $err = "質問が削除できませんでした。";
-                                    echo $err;
-                                    echo '</div>';
-                                }
+                            if ($delete_question === false) {
+                                echo '<div class="error">';
+                                $err = "質問が削除できませんでした。";
+                                echo $err;
+                                echo '</div>';
+                            }
                             //エラーメッセージ(削除成功)
-                                if($delete_question === true) {
-                                    echo '<div class="error">';
-                                    $err = "質問が削除されました。";
-                                    echo $err;
-                                    echo '</div>';
-                                }
+                            if ($delete_question === true) {
+                                echo '<div class="error">';
+                                $err = "質問が削除されました。";
+                                echo $err;
+                                echo '</div>';
+                            }
                             ?>
                         </div>
                         <!--質問ボタン |B ページ page hidden |B 質問 '' submit |B 質問入力画面 questionInput.php GET-->
@@ -79,35 +81,43 @@ $questions = getQuestionLimit($pageNum, $displayCount);
                             <input type="hidden" name="page" value="questionInput.php">
                             <input type="submit" value="質問する" class="btn_01">
                         </form>
-                    </div>                    
+                    </div>
                     <!--【開始】質問一覧繰り返し表示-->
                     <?php foreach ($questions as $question): ?>
-                    <div class="q_detail frame01">
-                        <div class="name"><?php echo $question['name']; ?></div>
-                        <div class="cont"><?php echo nl2br($question['question']); ?></div>
-                        <div class="date"><?php $questionDate = $question['date'];
-                        echo date('Y/m/d H:i', strtotime($questionDate)); ?></div>
-                        <div class="horizon">
-                            <!--詳細ボタン |D 質問ID questionId hidden |D 詳細 '' submit |D 質問詳細画面 detail.php GET-->
-                            <form action="detail.php" method="GET">
-                                <input type="hidden" name="questionId" value="<?php echo $question['id']; ?>">
-                                <input type="submit" value="詳細" class="btn_01">
-                            </form>
-                            <!--削除ボタン |E 質問ID questionId hidden |E 削除 delete submit |E 質問一覧画面 questions.php POST-->
-                            <?php $qId = $question['id'] ?>
-                            <?php if ($userID === $question['userId']): ?>
-                            <button class="btn_confirm" type="button" onclick="document.getElementById('confirm_<?php echo $qId; ?>').showModal()">削除</button>
-                            <?php endif; ?>
-                            <dialog id="confirm_<?php echo $qId; ?>" class="confirm_dialog">
-                                <p>本当に削除しますか？</p>
-                                <form action="questions.php" method="POST">
+                        <div class="q_detail frame01">
+                            <!-- 【投稿者】 -->
+                            <div class="name"><?php echo $question['name']; ?></div>
+                            <!-- 【質問文】 -->
+                            <div class="cont"><?php echo nl2br($question['question']); ?></div>
+                            <!--【解答件数】-->
+                            <div><?php $questionId = $question['id'];
+                                    $answer = getAnswers($questionId);
+                                    $answer_counter = count($answer);
+                                    echo $answer_counter; ?></div>
+                            <!--【日付】-->
+                            <div class="date"><?php $questionDate = $question['date'];
+                                                echo date('Y/m/d H:i', strtotime($questionDate)); ?></div>
+                            <div class="horizon">
+                                <!--詳細ボタン |D 質問ID questionId hidden |D 詳細 '' submit |D 質問詳細画面 detail.php GET-->
+                                <form action="detail.php" method="GET">
                                     <input type="hidden" name="questionId" value="<?php echo $question['id']; ?>">
-                                    <button class="btn_confirm" type="button" onclick="document.getElementById('confirm_<?php echo $qId; ?>').close()">いいえ</button>
-                                    <input type="submit" value="削除" class="btn_01 delete">
+                                    <input type="submit" value="詳細" class="btn_01">
                                 </form>
-                            </dialog>
+                                <!--削除ボタン |E 質問ID questionId hidden |E 削除 delete submit |E 質問一覧画面 questions.php POST-->
+                                <?php $qId = $question['id'] ?>
+                                <?php if ($userID === $question['userId']): ?>
+                                    <button class="btn_confirm" type="button" onclick="document.getElementById('confirm_<?php echo $qId; ?>').showModal()">削除</button>
+                                <?php endif; ?>
+                                <dialog id="confirm_<?php echo $qId; ?>" class="confirm_dialog">
+                                    <p>本当に削除しますか？</p>
+                                    <form action="questions.php" method="POST">
+                                        <input type="hidden" name="questionId" value="<?php echo $question['id']; ?>">
+                                        <button class="btn_confirm" type="button" onclick="document.getElementById('confirm_<?php echo $qId; ?>').close()">いいえ</button>
+                                        <input type="submit" value="削除" class="btn_01 delete">
+                                    </form>
+                                </dialog>
+                            </div>
                         </div>
-                    </div>
                     <?php endforeach; ?>
                     <!--【終了】質問一覧繰り返し表示-->
                 </div>
@@ -117,4 +127,5 @@ $questions = getQuestionLimit($pageNum, $displayCount);
     </main>
     <?php include('includes/footer.php'); ?>
 </body>
+
 </html>
