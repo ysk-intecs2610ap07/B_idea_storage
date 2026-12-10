@@ -106,8 +106,8 @@
         }
     }
 
-    // 有効な質問一覧情報を取得する
-    function getQuestionLimit($displayCount) {
+    // 有効な質問一覧情報を取得する(ページング機能対応)
+    function getQuestionLimit($pageNum, $displayCount) {
         try {
             // DBに接続
             $db = Connect();
@@ -118,12 +118,11 @@
                  INNER JOIN user ON question.userId = user.id
                  WHERE question.deleteFlg = 0
                  ORDER BY question.date DESC, question.id ASC
-                 LIMIT :page, :displayCount"
+                 LIMIT :pageNum, :displayCount"
             );
-            $page = 1;
             // パラメータを割り当て
-            $page = ($page - 1) * $displayCount;
-            $stmt->bindParam(':page', $userId, PDO::PARAM_INT);
+            $pageNum = ($pageNum - 1) * $displayCount;
+            $stmt->bindParam(':pageNum', $pageNum, PDO::PARAM_INT);
             $stmt->bindParam(':displayCount', $displayCount, PDO::PARAM_INT);
             // クエリの実行
             $stmt->execute();
@@ -136,6 +135,37 @@
             return $questions;
         } catch (PDOException $e) {
             return false;
+        }
+    }
+
+    // ページング機能が必要であれば表示
+    function displayPager($displayCount) { // 1ページ当たりの表示件数を入れる
+        try {
+            // DBに接続
+            $db = Connect();
+            // プリペアドステートメントを作成 deleteFlg が 1 のものは除外
+            $stmt = $db->prepare(
+                "SELECT COUNT(*)
+                 FROM question
+                 WHERE question.deleteFlg = 0"
+            );
+
+            // クエリの実行
+            $stmt->execute();
+        } catch (PDOException $e) {
+            exit('エラー：' . $e->getMessage());
+        }
+        // 書き込み件数を取得
+        $comments = $stmt->fetchColumn();
+        // ページ数の計算
+        $maxPage = ceil($comments / $displayCount);
+
+        if ($maxPage >= 1) {
+            echo '<nav class="pageNavigation"><ul>';
+            for ($i = 1; $i <= $maxPage ; $i++) { 
+                echo '<li class="pageNavItem"><a href="questions.php?pageNum=' . $i . '">' . $i . '</a></li>';
+            }
+            echo '</ul></nav>';
         }
     }
 
