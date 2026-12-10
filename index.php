@@ -60,7 +60,10 @@ if (isset($_SESSION['loginId'])) {
         <div class="error">
           <?php
           //   エラー判定
-          if (!isset($_SESSION['err'])) {
+          if(isset($_SESSION['logout'])){
+            echo $_SESSION['logout'];
+            unset($_SESSION['logout']);
+          }elseif (!isset($_SESSION['err'])) {
             echo "";
           } elseif ($_SESSION['err'] == 1) {
             echo "IDもしくはパスワードが間違っています";
