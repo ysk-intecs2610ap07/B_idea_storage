@@ -2,11 +2,19 @@
 include "function.php";
 session_start();
 
-if (!isUser($_SESSION['loginId'], $_POST['pass']) == true) {
+$userId = $_SESSION['loginId'];
+$userPw = $_POST['pass'];
+
+// ログインしてるIDと入力されたパスワードがDBになければ
+// 前のページに戻りエラー文を表示
+// DBにあればこのページを表示
+if (!isUser($userId, $userPw) == true) {
     $_SESSION['err'] = 1;
     header('Location: confirmationPass.php');
     exit();
 } else {
+    $getUser = getUser($userId, $userPw);
+    $nowName = $getUser['name'];
 }
 ?>
 
@@ -30,42 +38,25 @@ if (!isUser($_SESSION['loginId'], $_POST['pass']) == true) {
         <div class="content_wrap">
             <div class="content">
                 <h2>登録情報の変更</h2>
-                <?php
-                /*
-        session_start();
-        echo $_SESSION['loginId'];
-        echo $_POST['pass'];
-        */
-                ?>
-<p>利用者IDの変更はできません</p>
-                <div class="error">
-                    <?php
-                    //   エラー判定
-                    if (!isset($_SESSION['err'])) {
-                        echo "";
-                    } elseif ($_SESSION['err'] == 1) {
-                        echo "IDもしくはパスワードが間違っています";
-                        unset($_SESSION['err']);
-                    } elseif ($_SESSION['err'] == 2) {
-                        echo "登録済みです。ログインしてください";
-                        unset($_SESSION['err']);
-                    } elseif ($_SESSION['err'] == 4) {
-                        echo "利用者登録に成功しました。ログインしてください";
-                        unset($_SESSION['err']);
-                    } else {
-                    }
-                    ?>
-                </div>
+
+                <p>利用者IDの変更はできません</p>
+                <p>変更しない項目は空欄で送信してください</p>
 
                 <div class="first_form">
-                    <form action="index.php" method="post">
+                    <form action="updateUser.php" method="post">
                         <div>
-                            <label for="name">表示名</label>
-                            <input type="text" id="name" name="name" >
+                            <label for="name">現在の表示名</label>
+                            <input type="text" id="nowName" name="nowName"
+                                placeholder=<?php echo $nowName ?> readonly>
                         </div>
                         <div>
-                            <label for="userPw">パスワード</label>
+                            <label for="name">新しい表示名</label>
+                            <input type="text" id="name" name="name">
+                        </div>
+                        <div>
+                            <label for="userPw">新しいパスワード</label>
                             <input type="password" id="userPw" name="userPw">
+                            <input type="hidden" name="nowPw" value="<?= htmlspecialchars($userPw, ENT_QUOTES, 'UTF-8') ?>">
                         </div>
                         <div>
                             <input type="submit" value="変更" class="btn_01">
