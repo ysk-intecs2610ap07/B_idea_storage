@@ -18,27 +18,11 @@
         <div class="content_wrap">
             <div class="content">
                 <h2>登録情報の変更</h2>
-                <div class="error">
-                    <?php
-                    //   セッション開始
-                    session_start();
-                    //   エラー文の表示判定
-                    if (!isset($_SESSION['err'])) {
-                        echo "";
-                    } elseif ($_SESSION['err'] == 1) {
-                        echo '<div style="color: #f90f0f;">パスワードが間違っています</div>';
-                        unset($_SESSION['err']);
-                    }else {
-                    }
-                    ?>
-                </div>
                 <div class="first_form">
                     <form action="changeNamePass.php" method="post">
-
                         <div>
                             <p>ログインを確認します。もう一度パスワードを入力してください</p>
                         </div>
-                        
                         <div>
                             <label for="pass">パスワード</label>
                             <input type="password" id="pass" name="pass">
