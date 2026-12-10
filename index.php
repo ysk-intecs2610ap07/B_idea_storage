@@ -79,7 +79,7 @@ if (isset($_SESSION['loginId'])) {
         <div class="first_form">
           <form action="index.php" method="post">
             <div>
-              <label for="userId">利用者ID</label>
+              <label for="userId">ユーザーID</label>
               <input type="text" id="userId" name="userId">
             </div>
             <div>
