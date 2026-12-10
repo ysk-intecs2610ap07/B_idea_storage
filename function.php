@@ -207,6 +207,9 @@
             while ($row = $stmt->fetch()) {
                 $answers[] = $row;
             }
+            if (empty($answers)) {
+                return false;
+            }
             return $answers;
         } catch (PDOException $e) {
             return false;
@@ -288,10 +291,19 @@
             $db = Connect();
             // プリペアドステートメントを作成
             $stmt = $db->prepare("UPDATE answer SET deleteFlg = 1 WHERE id = :answerId");
+
             // パラメータを割り当て
             $stmt->bindParam(':answerId', $answerId, PDO::PARAM_INT);
+
             // クエリの実行
-            return $stmt->execute();
+            $stmt->execute();
+
+            // 対象の回答IDが存在しなかった（更新行数が0だった）場合は false を返す
+            if ($stmt->rowCount() === 0) {
+                return false;
+            }
+
+            return true;
         } catch (PDOException $e) {
             return false;
         }
@@ -314,6 +326,26 @@
 
             // 取得できた場合は int にキャスト、未登録なら false を返す
             return $id !== false ? (int)$id : false;
+        } catch (PDOException $e) {
+            return false;
+        }
+    }
+
+    // loginId から id と 表示名を取得
+    function getUserInfoByLoginId($loginId) {
+        try {
+            // DBに接続
+            $db = Connect();
+            // プリペアドステートメントを作成
+            $stmt = $db->prepare("SELECT id, name FROM user WHERE loginId = :loginId");
+            // パラメータを割り当て
+            $stmt->bindParam(':loginId', $loginId, PDO::PARAM_STR);
+            // クエリの実行
+            $stmt->execute();
+
+            // 連想配列で返却
+            return $stmt->fetch();
+
         } catch (PDOException $e) {
             return false;
         }
