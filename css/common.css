@@ -8,6 +8,10 @@ html {
 html * {
     box-sizing: border-box;
 }
+html:has(dialog.confirm_dialog:open) {
+    overflow-y: hidden;
+    scrollbar-gutter: stable;
+}
 body {
     display: flex;
     flex-direction: column;
@@ -19,13 +23,13 @@ main {
     padding: 2em 0.8em;
 }
 /* input submit */
-input[type="submit"] {
+input[type="submit"], button.btn_confirm {
     font-weight: bold;
     padding: 0.5em;
     border-radius: 10px;
     cursor: pointer;
 }
-input[type="submit"]:hover {
+input[type="submit"]:hover, button.btn_confirm:hover {
     opacity: 0.8;
 }
 .btn_00 {
@@ -49,10 +53,40 @@ input[type="submit"]:hover {
     text-align: center;
     min-width: 6em;
 }
+.btn_confirm {
+    font-size: 80%;
+    color: #eee;
+    background-color: #FA699E;
+    text-align: center;
+    min-width: 6em;
+}
+dialog.confirm_dialog form:last-of-type {
+    margin-left: 0;
+}
+.confirm_dialog button.btn_confirm {
+    background-color: #071B2B;
+    margin-right: 1em;
+}
 .back_wrap {
     display: flex;
     justify-content: flex-end;
     padding-top: 1em;
+}
+/* 確認ダイアログ */
+.confirm_dialog {
+    padding: 2em 2em;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0px 0px 11px -5px #111;
+}
+.confirm_dialog form {
+    display: flex;
+    justify-content: space-between;
+}
+.confirm_dialog p {
+    font-size: 90%;
+    text-align: center;
+    margin-bottom: 1em;
 }
 /* ヘッダー */
 header {
