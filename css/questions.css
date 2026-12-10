@@ -32,6 +32,9 @@
 .horizon input[type="submit"] {
     font-size: 80%;
 }
+.horizon > button.btn_confirm {
+    margin-left: 1em;
+}
 .horizon .delete {
     background-color: #FA699E;
 }
