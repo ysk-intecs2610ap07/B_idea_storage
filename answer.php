@@ -15,7 +15,8 @@ if (!isset($_SESSION['loginId'])){
 // 質問IDを取得
 //POSTでIDが送られたらPOSTから取得
 //POSTになければGETから取得
-$questionId = $_POST['questionId'] ?? $_GET['questionId'] ?? null;
+$questionId = $_POST['questionId'] ?? $_GET['questionId'] ?? $_SESSION['questionId'] ?? null;
+ unset($_SESSION['questionId']);
 
 // 回答登録処理
 if (isset($_POST['answer'])) {
@@ -84,9 +85,9 @@ $answers = getAnswersByQuestionId($questionId);
         <div class="question_wrap">
           <h2>質問</h2>
           <div class="q_detail frame01">
-            <div class="name"><?php echo $question['name']; ?></div>
-            <div class="cont"><?php echo $question['question']; ?></div>
-            <div class="date"><?php echo $question['date']; ?></div>
+            <div class="name"><?php echo nl2br ($question['name']); ?></div>
+            <div class="cont"><?php echo nl2br ($question['question']); ?></div>
+            <div class="date"><?php echo nl2br ($question['date']); ?></div>
           </div>
         </div>
         <div class="answer_wrap">
