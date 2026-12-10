@@ -26,16 +26,20 @@
                     if (!isset($_SESSION['err'])) {
                         echo "";
                     } elseif ($_SESSION['err'] == 1) {
-                        echo '<div style="color: #f90f0f;">空欄の項目があります</div>';
+                        echo "空欄の項目があります";
                         unset($_SESSION['err']);
                     } elseif ($_SESSION['err'] == 3) {
-                        echo '<div style="color: #f90f0f;">そのIDは既に使われているため、使用できません</div>';
+                        echo "そのIDは既に使われているため、使用できません";
+                        unset($_SESSION['err']);
+                    }elseif ($_SESSION['err'] == 5) {
+                        echo "10文字以上の項目があります。文字数を収めてください";
                         unset($_SESSION['err']);
                     } else {
                     }
                     ?>
                 </div>
                 <div class="first_form">
+                    <p>すべての項目を10文字以内で登録してください</p><br>
                     <form action="write_userAdd.php" method="post">
 
                         <div>
