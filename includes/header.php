@@ -1,43 +1,48 @@
+<?php
+    $isLogin = false; // ログイン状態の格納
+    $loginStatus = '未ログイン'; // ステータス表示用
+    $loginUserName = ''; // ユーザーの表示名
+    // phpファイル名の取得・ログインページとユーザー登録ページでは処理しない
+    $fileName = basename($_SERVER['PHP_SELF']);
+    if (isset($_SESSION['loginId']) && $fileName !== 'index.php' && $fileName !== 'userAdd.php') {
+        // ログイン状態のチェック・ステータスの更新・表示名を取得
+        if (isset($_SESSION['loginId'])) {
+            $isLogin = true;
+            $loginStatus = 'ログイン中';
+            $loginUserName = getUserInfoByLoginId($_SESSION['loginId'])['name'];
+        }
+    }
+?>
 <header>
     <div class="header_wrap">
         <a href="questions.php"><h1>アイデア倉庫</h1></a>
-        <?php
-        $isLogin = false;
-        if (isset($_SESSION['loginId'])) {
-            $isLogin = true;
-        }
-        var_dump($isLogin);
-        ?>
-        <?php
-            $fileName = basename($_SERVER['PHP_SELF']);
-            if (isset($_SESSION['loginId']) && $fileName !== 'index.php' && $fileName !== 'userAdd.php'):
-        ?>
-        <form action="logout.php" class="header_part01">
-            <input type="submit" value="ログアウト" class="btn_00">
-        </form>
-        <?php endif; ?>
+        <?php if ($fileName !== 'index.php' && $fileName !== 'userAdd.php'): ?>
         <nav class="header_nav">
             <input type="checkbox" id="navbtn">
-            <label for="navbtn" class="noto_sans_jp"><span>MENU</span><span>×</span></label>
+            <label for="navbtn"><span>アカウント</span><span>✕</span></label>
             <div class="popup">
-                <p>〇〇様 ログイン中</p>
-                <ul>
-                    <li><a href="questions.php">質問一覧</a></li>
-                    <?php
-                        if ($isLogin === false) {
-                            echo '<li><a href="index.php">ログイン</a></li>';
-                            }
-                        if ($isLogin === true) {
-                            echo '<li><a href="confirmationPass.php">プロフィール編集</a></li>';
-                        }
-                    ?>
-                    
-                </ul>
-                <form action="logout.php" method="post">
-                    <input type="submit" value="ログアウト">
-                </form>
+                <div class="status_wrap">
+                    <?php if ($isLogin === true): ?>
+                    <div class="login_name"><?php echo $loginUserName; ?>&nbsp;様</div>
+                    <?php endif; ?>
+                    <div class="status">ステータス：<?php echo $loginStatus; ?></div>
+                </div>
+                <div class="link_wrap">
+                    <?php if ($isLogin === true): ?>
+                    <div><a href="confirmationPass.php">登録情報編集</a></div>
+                    <?php endif; ?>
+                    <?php if ($isLogin === false): ?>
+                    <div><a href="index.php">ログイン</a></div>
+                    <?php endif; ?>
+                    <?php if ($isLogin === true): ?>
+                    <form action="logout.php" method="post">
+                        <input type="submit" value="ログアウト">
+                    </form>
+                    <?php endif; ?>
+                </div>
             </div>
         </nav>
+        <?php endif; ?>
     </div>
 </header>
 <div class="space"></div>
