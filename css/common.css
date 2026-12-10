@@ -19,6 +19,9 @@ body {
     height: 100vh;
     background-color: #EEEEEE;
 }
+div.space {
+    padding-top: 4.62em;
+}
 main {
     padding: 2em 0.8em;
 }
@@ -90,6 +93,11 @@ dialog.confirm_dialog form:last-of-type {
 }
 /* ヘッダー */
 header {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
     color: #eee;
     background-color: #071B2B;
     padding: 1em 0.8em;
@@ -106,6 +114,37 @@ header {
     flex-direction: column;
     justify-content: center;
 }
+/* ナビゲーション */
+.header_nav .popup {
+    width: fit-content;
+    visibility: hidden;
+    position: fixed;
+    top: 3em;
+    right: 2em;
+    opacity: 0;
+    box-shadow: 0px 2px 16px -4px rgba(0, 0, 0, 0.7);
+    border-radius: 6px;
+    background-color: #ddd;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+    z-index: 200;
+}
+.header_nav:has(#navbtn:checked) .popup {
+    opacity: 1;
+    visibility: visible;
+}
+
+.header_nav:has(#navbtn:checked) label::before {
+    content: '';
+    background-color: rgba(0, 0, 0, 0.35);
+    text-align: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 150;
+}
+
 /* 見出し */
 h1 {
     font-weight: bold;
