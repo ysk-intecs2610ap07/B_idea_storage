@@ -101,7 +101,7 @@ $answers = getAnswersByQuestionId($questionId);
 
             <!-- $errors にメッセージがある場合、更新ボタンの右側に赤字で表示 -->
             <?php if (!empty($errors)): ?>
-            <span class="error">エラーメッセージ</span>
+            <span class="error"><?php echo $errors[0]; ?></span>
             <?php endif; ?>
           </form>
         </div>
