@@ -22,8 +22,20 @@ if (isset($_POST['questionId'])) {
     $delete_question = deleteQuestion($questionId);
 }
 
+// 1ページ当たり何件表示するかを指定する
+$displayCount = 10; // 10件ずつ表示の場合
+
+// 表示するのは何ページか
+$pageNum = 1; // 初期値は 1 (getにページ指定がない場合これが使われる)
+if (isset($_GET['pageNum']) && $_GET['pageNum'] > 1) { // GETが存在している かつ その値が 1 より大きい場合
+    $pageNum = intval($_GET['pageNum']); // 1 以上の数値を入れる
+}
+
+// 質問一覧を取得
+$questions = getQuestionLimit($pageNum, $displayCount);
+
 //質問一覧取得
-$questions = getQuestion();
+// $questions = getQuestion();
 
 ?>
 <!DOCTYPE html>
@@ -32,8 +44,8 @@ $questions = getQuestion();
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="css/reset.css">
-<link rel="stylesheet" href="css/common.css">
-<link rel="stylesheet" href="css/questions.css">
+<link rel="stylesheet" href="css/common.css?20261210">
+<link rel="stylesheet" href="css/questions.css?20261210">
 <title>質問一覧画面 | アイデア倉庫</title>
 </head>
 <body>
@@ -100,6 +112,7 @@ $questions = getQuestion();
                     <!--【終了】質問一覧繰り返し表示-->
                 </div>
             </div>
+            <?php displayPager($pageNum, $displayCount); ?>
         </div>
     </main>
     <?php include('includes/footer.php'); ?>
