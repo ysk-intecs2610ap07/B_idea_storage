@@ -1,17 +1,22 @@
 @charset "utf-8";
+
 /* ページ設定 */
 html {
     font-size: 18px;
     color: #212121;
     font-family: "Helvetica Neue", Arial, "Hiragino Sans", "Noto Sans JP", sans-serif;
 }
+
 html * {
     box-sizing: border-box;
 }
+
+html:has(#navbtn:checked),
 html:has(dialog.confirm_dialog:open) {
     overflow-y: hidden;
     scrollbar-gutter: stable;
 }
+
 body {
     display: flex;
     flex-direction: column;
@@ -19,19 +24,29 @@ body {
     height: 100vh;
     background-color: #EEEEEE;
 }
+
+div.space {
+    padding-top: 4.62em;
+}
+
 main {
     padding: 2em 0.8em;
 }
+
 /* input submit */
-input[type="submit"], button.btn_confirm {
+input[type="submit"],
+button.btn_confirm {
     font-weight: bold;
     padding: 0.5em;
     border-radius: 10px;
     cursor: pointer;
 }
-input[type="submit"]:hover, button.btn_confirm:hover {
+
+input[type="submit"]:hover,
+button.btn_confirm:hover {
     opacity: 0.8;
 }
+
 .btn_00 {
     font-size: 80%;
     color: #000133;
@@ -53,6 +68,7 @@ input[type="submit"]:hover, button.btn_confirm:hover {
     text-align: center;
     min-width: 6em;
 }
+
 .btn_confirm {
     font-size: 80%;
     color: #eee;
@@ -60,18 +76,22 @@ input[type="submit"]:hover, button.btn_confirm:hover {
     text-align: center;
     min-width: 6em;
 }
+
 dialog.confirm_dialog form:last-of-type {
     margin-left: 0;
 }
+
 .confirm_dialog button.btn_confirm {
     background-color: #071B2B;
     margin-right: 1em;
 }
+
 .back_wrap {
     display: flex;
     justify-content: flex-end;
     padding-top: 1em;
 }
+
 /* 確認ダイアログ */
 .confirm_dialog {
     padding: 2em 2em;
@@ -79,21 +99,30 @@ dialog.confirm_dialog form:last-of-type {
     border-radius: 10px;
     box-shadow: 0px 0px 11px -5px #111;
 }
+
 .confirm_dialog form {
     display: flex;
     justify-content: space-between;
 }
+
 .confirm_dialog p {
     font-size: 90%;
     text-align: center;
     margin-bottom: 1em;
 }
+
 /* ヘッダー */
 header {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
     color: #eee;
     background-color: #071B2B;
     padding: 1em 0.8em;
 }
+
 .header_wrap {
     max-width: 860px;
     margin-left: auto;
@@ -101,44 +130,174 @@ header {
     display: flex;
     justify-content: space-between;
 }
+
 .header_part01 {
     display: flex;
     flex-direction: column;
     justify-content: center;
 }
+
+/* ナビゲーション */
+.header_nav {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.header_nav .popup {
+    color: #212121;
+    width: max-content;
+    visibility: hidden;
+    position: absolute;
+    top: 3em;
+    right: 0;
+    opacity: 0;
+    padding: 1em 1em;
+    box-shadow: 0px 2px 16px -4px rgba(0, 0, 0, 0.7);
+    border-radius: 8px;
+    background-color: #eee;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+    z-index: 200;
+    /* border: 2px solid #888; */
+}
+
+.header_nav:has(#navbtn:checked) .popup {
+    opacity: 1;
+    visibility: visible;
+}
+
+.header_nav label {
+    font-size: 80%;
+    color: #071B2B;
+    font-weight: bold;
+    display: flex;
+    cursor: pointer;
+}
+
+.header_nav label span {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 0.3em 0.5em;
+    border-radius: 5px;
+    background-color: #eee;
+    min-width: 6em;
+    min-height: 2.5em;
+}
+
+.header_nav label span:hover {
+    opacity: 0.8;
+}
+
+.header_nav label span:first-of-type {
+    display: flex;
+}
+
+.header_nav label span:last-of-type {
+    display: none;
+}
+
+.header_nav:has(#navbtn:checked) label span:first-of-type {
+    display: none;
+}
+
+.header_nav:has(#navbtn:checked) label span:last-of-type {
+    display: flex;
+}
+
+.header_nav:has(#navbtn:checked) label::before {
+    content: '';
+    background-color: rgba(0, 0, 0, 0.35);
+    text-align: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 150;
+}
+
+.status_wrap {
+    border-bottom: 1px solid #212121;
+    padding-bottom: 0.6em;
+    margin-bottom: 0.6em;
+}
+
+.login_name {
+    font-weight: bold;
+    margin-bottom: 0.2em;
+}
+
+.status {
+    font-size: 75%;
+}
+
+.link_wrap {
+    font-size: 85%;
+}
+
+.header_nav .popup a {
+    display: block;
+}
+
+.header_nav .popup a:hover {
+    font-weight: bold;
+}
+
+.header_nav input[type="submit"] {
+    font-weight: unset;
+    padding: 0;
+    display: block;
+    width: 100%;
+}
+
+.header_nav input[type="submit"]:hover {
+    font-weight: bold;
+}
+
 /* 見出し */
 h1 {
     font-weight: bold;
     font-size: 180%;
 }
+
 h2 {
     font-size: 140%;
     font-weight: bold;
     text-align: center;
     margin-bottom: 1em;
 }
+
 /* コンテンツ部 */
 .content_wrap {
     max-width: 860px;
     margin: 0 auto;
 }
+
 .content {
     background-color: #B9E4E8;
     padding: 1.2em 1.2em;
     border-radius: 10px;
 }
+
 .frame01 {
     padding: 1em 1em;
     background-color: #efefef;
     border-radius: 10px;
 }
+
 .horizon {
     display: flex;
     justify-content: flex-end;
 }
-input[type="text"],input[type="password"] {
+
+input[type="text"],
+input[type="password"] {
     background-color: #fff;
 }
+
 textarea {
     display: block;
     background-color: #fff;
@@ -149,10 +308,12 @@ textarea {
     margin-left: auto;
     margin-right: auto;
 }
+
 .error {
     color: red;
     font-weight: bold;
 }
+
 /* フッター */
 footer {
     font-size: 120%;

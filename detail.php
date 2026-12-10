@@ -44,8 +44,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="css/reset.css">
-<link rel="stylesheet" href="css/common.css?202612092019">
-<link rel="stylesheet" href="css/detail.css">
+<link rel="stylesheet" href="css/common.css?202612102050">
+<link rel="stylesheet" href="css/detail.css?202612102050">
 <title>質問詳細画面 | アイデア倉庫</title>
 </head>
 <body>
