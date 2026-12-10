@@ -32,6 +32,9 @@
 .horizon input[type="submit"] {
     font-size: 80%;
 }
+.horizon > button.btn_confirm {
+    margin-left: 1em;
+}
 .horizon .delete {
     background-color: #FA699E;
 }
@@ -39,8 +42,40 @@
     display: flex;
     justify-content: flex-start;
 }
+.pageNavigation {
+    width: 100%;
+    padding: 1em 1em 0;
+}
+.pageNavigation ul {
+    font-size: 90%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4em;
+}
+.pageNavigation li {
+    border: 1px solid #ccc;
+}
+.pageNavigation li.currentNavItem {
+    padding: 0.3em 0.6em;
+    background-color: #071B2B;
+    color: #ddd;
+}
+.pageNavigation a {
+    display: block;
+    padding: 0.3em 0.6em;
+    background-color: #dedede;
+}
+.pageNavigation a:hover {
+    background-color: #B9E4E8;
+}
 .error {
     font-size: 90%;
     padding-top: 0.5em;
     padding-left: 1em;
+}
+@media screen and (max-width: 768px) {
+    .pageNavigation ul {
+        font-size: 110%;
+    }
 }

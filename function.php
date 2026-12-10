@@ -106,6 +106,74 @@
         }
     }
 
+    // 有効な質問一覧情報を取得する(ページング機能対応)
+    function getQuestionLimit($pageNum, $displayCount) {
+        try {
+            // DBに接続
+            $db = Connect();
+            // プリペアドステートメントを作成
+            $stmt = $db->prepare(
+                "SELECT question.id, question.userId, user.name, question.question, question.date
+                 FROM question
+                 INNER JOIN user ON question.userId = user.id
+                 WHERE question.deleteFlg = 0
+                 ORDER BY question.date DESC, question.id ASC
+                 LIMIT :pageNum, :displayCount"
+            );
+            // パラメータを割り当て
+            $pageNum = ($pageNum - 1) * $displayCount;
+            $stmt->bindParam(':pageNum', $pageNum, PDO::PARAM_INT);
+            $stmt->bindParam(':displayCount', $displayCount, PDO::PARAM_INT);
+            // クエリの実行
+            $stmt->execute();
+
+            // 1件ずつ取得して2次元連想配列に格納
+            $questions = array();
+            while ($row = $stmt->fetch()) {
+                $questions[] = $row;
+            }
+            return $questions;
+        } catch (PDOException $e) {
+            return false;
+        }
+    }
+
+    // ページング機能が必要であれば表示
+    // GETから送られてくるpageNum と、1ページ当たりの表示件数を引数とする
+    function displayPager($pageNum, $displayCount) {
+        try {
+            // DBに接続
+            $db = Connect();
+            // プリペアドステートメントを作成 deleteFlg が 1 のものは除外
+            $stmt = $db->prepare(
+                "SELECT COUNT(*)
+                 FROM question
+                 WHERE question.deleteFlg = 0"
+            );
+
+            // クエリの実行
+            $stmt->execute();
+        } catch (PDOException $e) {
+            exit('エラー：' . $e->getMessage());
+        }
+        // 書き込み件数を取得
+        $comments = $stmt->fetchColumn();
+        // ページ数の計算
+        $maxPage = ceil($comments / $displayCount);
+
+        if ($maxPage >= 1) {
+            echo '<nav class="pageNavigation"><ul>';
+            for ($i = 1; $i <= $maxPage ; $i++) { 
+                if ($i === $pageNum) {
+                    echo '<li class="pageNavItem currentNavItem">' . $i . '</li>';
+                } else {
+                    echo '<li class="pageNavItem"><a href="questions.php?pageNum=' . $i . '">' . $i . '</a></li>';
+                }
+            }
+            echo '</ul></nav>';
+        }
+    }
+
     // 質問をDBに登録
     function addQuestion($userId, $question) {
         try {
@@ -126,7 +194,7 @@
         }
     }
 
-    // 質問と紐づく回答を論理削除する（排他制御の処理も時間があれば対応する）
+    // 質問と紐づく回答を論理削除する
     function deleteQuestion($questionId) {
         try {
             // DBに接続
