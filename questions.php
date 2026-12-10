@@ -24,6 +24,7 @@ if (isset($_POST['questionId'])) {
 
 //質問一覧取得
 $questions = getQuestion();
+
 ?>
 <!DOCTYPE html>
 <html lang="ja">
@@ -48,14 +49,14 @@ $questions = getQuestion();
                             //エラーメッセージ(削除処理失敗)
                                 if($delete_question === false) {
                                     echo '<div class="error">';
-                                    $err = "削除できません";
+                                    $err = "質問が削除できませんでした。";
                                     echo $err;
                                     echo '</div>';
                                 }
                             //エラーメッセージ(削除成功)
                                 if($delete_question === true) {
                                     echo '<div class="error">';
-                                    $err = "削除しました";
+                                    $err = "質問が削除されました。";
                                     echo $err;
                                     echo '</div>';
                                 }
@@ -71,7 +72,7 @@ $questions = getQuestion();
                     <?php foreach ($questions as $question): ?>
                     <div class="q_detail frame01">
                         <div class="name"><?php echo $question['name']; ?></div>
-                        <div class="cont"><?php echo $question['question']; ?></div>
+                        <div class="cont"><?php echo nl2br($question['question']); ?></div>
                         <div class="date"><?php $questionDate = $question['date'];
                         echo date('Y/m/d H:i', strtotime($questionDate)); ?></div>
                         <div class="horizon">
@@ -81,12 +82,18 @@ $questions = getQuestion();
                                 <input type="submit" value="詳細" class="btn_01">
                             </form>
                             <!--削除ボタン |E 質問ID questionId hidden |E 削除 delete submit |E 質問一覧画面 questions.php POST-->
+                            <?php $qId = $question['id'] ?>
                             <?php if ($userID === $question['userId']): ?>
-                            <form action="questions.php" method="POST">
-                                <input type="hidden" name="questionId" value="<?php echo $question['id']; ?>">
-                                <input type="submit" value="削除" class="btn_01 delete">
-                            </form>
+                            <button class="btn_confirm" type="button" onclick="document.getElementById('confirm_<?php echo $qId; ?>').showModal()">削除</button>
                             <?php endif; ?>
+                            <dialog id="confirm_<?php echo $qId; ?>" class="confirm_dialog">
+                                <p>本当に削除しますか？</p>
+                                <form action="questions.php" method="POST">
+                                    <input type="hidden" name="questionId" value="<?php echo $question['id']; ?>">
+                                    <button class="btn_confirm" type="button" onclick="document.getElementById('confirm_<?php echo $qId; ?>').close()">いいえ</button>
+                                    <input type="submit" value="削除" class="btn_01 delete">
+                                </form>
+                            </dialog>
                         </div>
                     </div>
                     <?php endforeach; ?>

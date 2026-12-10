@@ -34,6 +34,8 @@ $userIdCheck = 0;
 $loginId = $_SESSION['loginId'];
 $loginIdCheck = getUserId($loginId);
 
+$answeredCheck = getAnswersByQuestionId($questionId);
+
 if(!empty($questionData)){
     $userIdCheck = $questionData['userId']; 
 }
@@ -42,32 +44,31 @@ $errors = [];
 
 // フォームが送信されたときの処理
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-  // 値を受け取る（未送信の場合は空文字にする）
   $question = $_POST['question'] ?? '';
-if  ($loginIdCheck !== $userIdCheck)
+  $postQuestionId = $_POST['questionId'] ?? $questionId;
+
+  if ($loginIdCheck !== $userIdCheck) {
     $errors[] = '編集は投稿者本人のみ実行できます。';
-  // 空白チェック（前後の全角・半角スペースを除去して空かどうか判定）
-  else if (trim(mb_convert_kana($question, 's', 'UTF-8')) === '') {
+  } elseif ($answeredCheck !== false) {
+    $errors[] = 'すでに回答がついている質問は編集できません。';
+  } elseif (trim(mb_convert_kana($question, 's', 'UTF-8')) === '') {
     $errors[] = 'テキストエリアが空白です。内容を入力してください。';
-    // 更新処理は行わず、元の投稿内容に戻す
-    $question = $originalQuestion;
   }
 
+  // エラーがあれば元の投稿内容に戻す
+  if (!empty($errors)) {
+    $question = $originalQuestion;
+  } else {
+    // エラーがなければ更新処理を実行
+    $updatedText = updateQuestion($postQuestionId, $question);
 
-  // エラーがなければ更新処理を実行
-  if (empty($errors)) {
-    $PostQuestionId = $_POST['questionId'] ?? $questionId;
-    $PostQuestionText = $_POST['question'] ?? '';
-
-    $updatedText = updateQuestion($PostQuestionId, $PostQuestionText);
     if ($updatedText === true) {
-      // 更新成功時はセッションに完了メッセージを保存し、詳細ページへリダイレクト
-      $_SESSION['questionId'] = $PostQuestionId;
-      header('Location: detail.php?questionId=' . $PostQuestionId); //結合時はdetail.phpに遷移するようにする
-      exit;
+      $_SESSION['questionId'] = $postQuestionId;
+      header('Location: detail.php?questionId=' . urlencode((string)$postQuestionId));
+      exit();
     } else {
-      // 更新失敗時（falseなど）はエラー配列にメッセージを追加し、元の投稿内容を戻す
       $errors[] = '更新に失敗しました。';
+      $question = $originalQuestion;
     }
   }
 }
@@ -90,9 +91,7 @@ if  ($loginIdCheck !== $userIdCheck)
                 <h2>質問を編集する</h2>
                 <form action="" method = "post">
                     <div class="textarea_wrap">
-                        <textarea name="question"  placeholder="ここに質問を入力">
-<?= $question ?>
-</textarea>
+<textarea name="question" placeholder="ここに質問を入力"><?= htmlspecialchars((string)$question, ENT_QUOTES, 'UTF-8') ?></textarea>
                     </div>
                     <input type="submit" value="更新" class="btn_01">
                     <?php if (!empty($errors)): ?>
