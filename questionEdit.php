@@ -49,10 +49,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
   if ($loginIdCheck !== $userIdCheck) {
     $errors[] = '編集は投稿者本人のみ実行できます。';
-  } elseif (trim(mb_convert_kana($question, 's', 'UTF-8')) === '') {
-    $errors[] = 'テキストエリアが空白です。内容を入力してください。';
   } elseif ($answeredCheck !== false) {
     $errors[] = 'すでに回答がついている質問は編集できません。';
+  } elseif (trim(mb_convert_kana($question, 's', 'UTF-8')) === '') {
+    $errors[] = 'テキストエリアが空白です。内容を入力してください。';
   }
 
   // エラーがあれば元の投稿内容に戻す
