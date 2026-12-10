@@ -139,7 +139,8 @@
     }
 
     // ページング機能が必要であれば表示
-    function displayPager($displayCount) { // 1ページ当たりの表示件数を入れる
+    // GETから送られてくるpageNum と、1ページ当たりの表示件数を引数とする
+    function displayPager($pageNum, $displayCount) {
         try {
             // DBに接続
             $db = Connect();
@@ -163,7 +164,11 @@
         if ($maxPage >= 1) {
             echo '<nav class="pageNavigation"><ul>';
             for ($i = 1; $i <= $maxPage ; $i++) { 
-                echo '<li class="pageNavItem"><a href="questions.php?pageNum=' . $i . '">' . $i . '</a></li>';
+                if ($i === $pageNum) {
+                    echo '<li class="pageNavItem currentNavItem">' . $i . '</li>';
+                } else {
+                    echo '<li class="pageNavItem"><a href="questions.php?pageNum=' . $i . '">' . $i . '</a></li>';
+                }
             }
             echo '</ul></nav>';
         }
@@ -189,7 +194,7 @@
         }
     }
 
-    // 質問と紐づく回答を論理削除する（排他制御の処理も時間があれば対応する）
+    // 質問と紐づく回答を論理削除する
     function deleteQuestion($questionId) {
         try {
             // DBに接続
