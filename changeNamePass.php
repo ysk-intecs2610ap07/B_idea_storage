@@ -40,7 +40,7 @@ if (!isUser($userId, $userPw) == true) {
                 <h2>登録情報の変更</h2>
 
                 <p>利用者IDの変更はできません</p>
-                <p>変更しない項目は空欄で送信してください</p>
+                <p>変更しない項目は空欄で送信してください</p><br>
 
                 <div class="first_form">
                     <form action="updateUser.php" method="post">

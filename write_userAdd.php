@@ -15,16 +15,19 @@ if ($viewName == '' || $userId == '' || $pass == '') {
     $_SESSION['err'] = 1;
     header("Location:userAdd.php");
     exit();
-    }elseif(isUser($userId,$pass)==true){
-        $_SESSION['err'] = 2;
-        header("Location:index.php");
-        exit;    
-}elseif(!getUserId($userId)==false){
-        $_SESSION['err'] = 3;
-        header("Location:userAdd.php");
-        exit;
-}else {
-    addUser($viewName, $userId, $pass);
+} elseif (isUser($userId, $pass) == true) {
+    $_SESSION['err'] = 2;
+    header("Location:index.php");
+    exit;
+} elseif (!getUserId($userId) == false) {
+    $_SESSION['err'] = 3;
+    header("Location:userAdd.php");
+    exit;
+} elseif (addUser($viewName, $userId, $pass) == false) {
+    $_SESSION['err'] = 5;
+    header("Location:userAdd.php");
+    exit;
+} else {
     $_SESSION['err'] = 4;
 }
 header("Location:index.php");
