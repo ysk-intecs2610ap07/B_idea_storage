@@ -5,6 +5,8 @@ html {
     font-size: 18px;
     color: #212121;
     font-family: "Helvetica Neue", Arial, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    scroll-padding-top: 92px;
+    scroll-behavior: smooth;
 }
 
 html * {
@@ -328,5 +330,6 @@ footer {
 @media screen and (max-width: 768px) {
     html {
         font-size: 14px;
+        scroll-padding-top: 70px;
     }
 }

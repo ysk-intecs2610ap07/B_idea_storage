@@ -84,7 +84,7 @@ $questions = getQuestionLimit($pageNum, $displayCount);
                     </div>
                     <!--【開始】質問一覧繰り返し表示-->
                     <?php foreach ($questions as $question): ?>
-                        <div class="q_detail frame01">
+                        <div class="q_detail frame01" id="q_detail_<?php echo $question['id']; ?>">
                             <!-- 【投稿者】 -->
                             <div class="name"><?php echo $question['name']; ?></div>
                             <!-- 【質問文】 -->
@@ -112,6 +112,7 @@ $questions = getQuestionLimit($pageNum, $displayCount);
                                 <!--詳細ボタン |D 質問ID questionId hidden |D 詳細 '' submit |D 質問詳細画面 detail.php GET-->
                                 <form action="detail.php" method="GET">
                                     <input type="hidden" name="questionId" value="<?php echo $question['id']; ?>">
+                                    <input type="hidden" name="pageNum" value="<?php echo $pageNum; ?>">
                                     <input type="submit" value="詳細" class="btn_01">
                                 </form>
                                 <!--削除ボタン |E 質問ID questionId hidden |E 削除 delete submit |E 質問一覧画面 questions.php POST-->
