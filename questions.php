@@ -37,6 +37,7 @@ $questions = getQuestion();
 <title>質問一覧画面 | アイデア倉庫</title>
 </head>
 <body>
+    <?php include('includes/header.php'); ?>
     <main>
         <div class="content_wrap">
             <div class="content">
