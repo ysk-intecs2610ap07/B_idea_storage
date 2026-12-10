@@ -91,7 +91,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <h2>質問を編集する</h2>
                 <form action="" method = "post">
                     <div class="textarea_wrap">
-<textarea name="question" placeholder="ここに質問を入力"><?= nl2br(htmlspecialchars((string)$question, ENT_QUOTES, 'UTF-8')) ?></textarea>
+<textarea name="question" placeholder="ここに質問を入力"><?= htmlspecialchars((string)$question, ENT_QUOTES, 'UTF-8') ?></textarea>
                     </div>
                     <input type="submit" value="更新" class="btn_01">
                     <?php if (!empty($errors)): ?>
