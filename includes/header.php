@@ -20,13 +20,16 @@
             <?php if ($fileName === 'questions.php' && !empty($questions)): ?>
             <div class="question_index">
                 <input type="checkbox" id="indexbtn">
-                <label for="indexbtn"><span>質問目次</span><span>✕</span></label>
+                <label for="indexbtn"><span>質問の目次</span><span>✕</span></label>
                 <div class="popup">
-                    <ul>
-                        <?php foreach ($questions as $question): ?>
-                        <li><a href="<?php echo '#q_detail_' . $question['id']; ?>"><?php echo $question['question']; ?></a></li>
-                        <?php endforeach; ?>
-                    </ul>
+                    <div class="index_title">目次</div>
+                    <div class="index_list">
+                        <ul>
+                            <?php foreach ($questions as $question): ?>
+                            <li><a href="<?php echo '#q_detail_' . $question['id']; ?>"><?php echo '<span>' . $question['name'] . '</span>' . $question['question']; ?></a></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
                 </div>
             </div>
             <?php endif; ?>

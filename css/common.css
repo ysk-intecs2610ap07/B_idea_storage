@@ -13,6 +13,7 @@ html * {
     box-sizing: border-box;
 }
 
+html:has(#indexbtn:checked),
 html:has(#navbtn:checked),
 html:has(dialog.confirm_dialog:open) {
     overflow-y: hidden;
@@ -127,6 +128,12 @@ header {
     color: #eee;
     background-color: #071B2B;
     padding: 1em 0.8em;
+}
+
+.header_wrap > div {
+    display: flex;
+    /* flex-direction: column; */
+    justify-content: flex-end;
 }
 
 .header_wrap {
