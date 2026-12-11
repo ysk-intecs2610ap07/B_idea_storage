@@ -1,51 +1,64 @@
 @charset "utf-8";
+
 .question_wrap {
     margin-bottom: 1em;
 }
+
 .question_wrap h2 {
     text-align: left;
 }
+
 .question_head {
     display: flex;
     justify-content: space-between;
-    
 }
+
 .q_detail:not(:last-of-type) {
     margin-bottom: 1em;
 }
+
 .q_detail .name {
     font-weight: bold;
     font-size: 110%;
     margin-bottom: 0.3em;
 }
+
 .q_detail .cont {
     font-size: 90%;
     margin-bottom: 0.6em;
 }
+
 .q_detail .date {
     font-size: 80%;
     margin-bottom: 1em;
 }
+
 .horizon form:last-of-type {
     margin-left: 1em;
 }
+
 .horizon input[type="submit"] {
     font-size: 80%;
 }
-.horizon > button.btn_confirm {
+
+.horizon>button.btn_confirm {
     margin-left: 1em;
 }
+
 .horizon .delete {
     background-color: #FA699E;
 }
-.question_head > div {
+
+.question_head>div {
     display: flex;
     justify-content: flex-start;
 }
+
 .pageNavigation {
     width: 100%;
     padding: 1em 1em 0;
 }
+
 .pageNavigation ul {
     font-size: 90%;
     display: flex;
@@ -53,29 +66,160 @@
     justify-content: center;
     gap: 0.4em;
 }
+
 .pageNavigation li {
     border: 1px solid #ccc;
 }
+
 .pageNavigation li.currentNavItem {
     padding: 0.3em 0.6em;
     background-color: #071B2B;
     color: #ddd;
 }
+
 .pageNavigation a {
     display: block;
     padding: 0.3em 0.6em;
     background-color: #dedede;
 }
+
 .pageNavigation a:hover {
     background-color: #B9E4E8;
 }
+
 .error {
     font-size: 90%;
     padding-top: 0.5em;
     padding-left: 1em;
 }
+
+/* question_index */
+.question_index {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-right: 0.5em;
+}
+
+.question_index .popup {
+    font-size: 90%;
+    color: #212121;
+    width: 50vw;
+    visibility: hidden;
+    position: absolute;
+    top: 8em;
+    right: 0;
+    left: 0;
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 0;
+    padding: 1em 1em;
+    box-shadow: 0px 2px 16px -4px rgba(0, 0, 0, 0.7);
+    border-radius: 8px;
+    background-color: #B9E4E8;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+    z-index: 200;
+}
+
+.question_index .index_title {
+    color: #212121;
+    font-weight: bold;
+    text-align: center;
+    padding-bottom: 0.3em;
+}
+
+.question_index .index_list {
+    background-color: #eee;
+    border-radius: 8px;
+    padding: 0.8em;
+}
+
+.question_index .popup li a {
+    display: block;
+    padding: 0.2em 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.question_index .popup li a:hover {
+    font-weight: bold;
+}
+
+.question_index .popup li a span {
+    font-weight: bold;
+    color: #dedede;
+    display: inline-block;
+    background-color: #167D8D;
+    padding: 0.2em 0.5em;
+    margin-right: 0.7em;
+    border-radius: 5px;
+}
+
+.question_index:has(#indexbtn:checked) .popup {
+    opacity: 1;
+    visibility: visible;
+}
+
+.question_index label {
+    font-size: 80%;
+    color: #071B2B;
+    font-weight: bold;
+    display: flex;
+    cursor: pointer;
+}
+
+.question_index label span {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 0.3em 0.5em;
+    border-radius: 5px;
+    background-color: #eee;
+    min-width: 6em;
+    min-height: 2.5em;
+}
+
+.question_index label span:hover {
+    opacity: 0.8;
+}
+
+.question_index label span:first-of-type {
+    display: flex;
+}
+
+.question_index label span:last-of-type {
+    display: none;
+}
+
+.question_index:has(#indexbtn:checked) label span:first-of-type {
+    display: none;
+}
+
+.question_index:has(#indexbtn:checked) label span:last-of-type {
+    display: flex;
+}
+
+.question_index:has(#indexbtn:checked) label::before {
+    content: '';
+    background-color: rgba(0, 0, 0, 0.35);
+    text-align: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 150;
+}
+
+/* レスポンシブ対応 */
 @media screen and (max-width: 768px) {
     .pageNavigation ul {
         font-size: 110%;
+    }
+
+    .question_index .popup {
+        width: 90vw;
     }
 }
