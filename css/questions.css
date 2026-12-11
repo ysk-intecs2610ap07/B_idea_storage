@@ -104,7 +104,8 @@
 .question_index .popup {
     font-size: 90%;
     color: #212121;
-    width: 50vw;
+    max-width: 55vw;
+    width: max-content;
     visibility: hidden;
     position: absolute;
     top: 8em;
@@ -220,6 +221,6 @@
     }
 
     .question_index .popup {
-        width: 90vw;
+        max-width: 90vw;
     }
 }
