@@ -16,7 +16,7 @@
 <header>
     <div class="header_wrap">
         <a href="questions.php"><h1>アイデア倉庫</h1></a>
-        <?php if ($fileName !== 'index.php' && $fileName !== 'userAdd.php'): ?>
+        <?php if ($fileName !== 'index.php' && $fileName !== 'userAdd.php' && $fileName !== 'confirmationPass.php' && $fileName !== 'changeNamePass.php' && $fileName !== 'changeFinish.php'): ?>
         <nav class="header_nav">
             <input type="checkbox" id="navbtn">
             <label for="navbtn"><span>アカウント</span><span>✕</span></label>

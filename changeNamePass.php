@@ -26,7 +26,7 @@ if (!isUser($userId, $userPw) == true) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/common.css">
-    <link rel="stylesheet" href="css/index_userAdd.css">
+    <link rel="stylesheet" href="css/index_userAdd.css?20261211">
     <title>登録情報の変更 | アイデア倉庫</title>
 </head>
 
@@ -38,10 +38,10 @@ if (!isUser($userId, $userPw) == true) {
         <div class="content_wrap">
             <div class="content">
                 <h2>登録情報の変更</h2>
-
-                <p>利用者IDの変更はできません</p>
-                <p>変更しない項目は空欄で送信してください</p><br>
-
+                <div class="form_comment">
+                    <p>利用者IDの変更はできません。</p>
+                    <p>変更しない項目は空欄で送信してください。</p>
+                </div>
                 <div class="first_form">
                     <form action="updateUser.php" method="post">
                         <div>
