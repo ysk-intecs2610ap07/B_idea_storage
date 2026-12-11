@@ -83,6 +83,7 @@ $questions = getQuestionLimit($pageNum, $displayCount);
                         </form>
                     </div>
                     <!--【開始】質問一覧繰り返し表示-->
+                    <?php if (!empty($questions)):?>
                     <?php foreach ($questions as $question): ?>
                         <div class="q_detail frame01" id="q_detail_<?php echo $question['id']; ?>">
                             <!-- 【投稿者】 -->
@@ -101,7 +102,7 @@ $questions = getQuestionLimit($pageNum, $displayCount);
                             <div class="date"><?php $questionDate = $question['date'];
                                                 echo date('Y/m/d H:i', strtotime($questionDate)); ?></div>
                             <div class="horizon">
-                                <!--【解答件数】-->
+                                <!--【回答件数】-->
                             <div><?php $questionId = $question['id'];
                                     $answer = getAnswers($questionId);
                                     $answer_counter = count($answer);
@@ -131,6 +132,9 @@ $questions = getQuestionLimit($pageNum, $displayCount);
                             </div>
                         </div>
                     <?php endforeach; ?>
+                    <?php else: ?>
+                    <div class="q_detail">表示する質問がありません。</div>
+                    <?php endif; ?>
                     <!--【終了】質問一覧繰り返し表示-->
                 </div>
             </div>

@@ -32,27 +32,26 @@
                         echo "そのIDは既に使われているため、使用できません";
                         unset($_SESSION['err']);
                     }elseif ($_SESSION['err'] == 5) {
-                        echo "10文字以上の項目があります。文字数を収めてください";
+                        echo "文字数エラーです";
                         unset($_SESSION['err']);
                     } else {
                     }
                     ?>
                 </div>
                 <div class="first_form">
-                    <p>すべての項目を10文字以内で登録してください</p><br>
                     <form action="write_userAdd.php" method="post">
 
                         <div>
                             <label for="viewName">表示名</label>
-                            <input type="text" id="viewName" name="viewName">
+                            <input type="text" id="viewName" name="viewName" placeholder="～10文字で記入">
                         </div>
                         <div>
                             <label for="userId">ユーザーID</label>
-                            <input type="text" id="userId" name="userId">
+                            <input type="text" id="userId" name="userId" placeholder="8～10文字で記入">
                         </div>
                         <div>
                             <label for="pass">パスワード</label>
-                            <input type="password" id="pass" name="pass">
+                            <input type="password" id="pass" name="pass" placeholder="6～10文字で記入">
                         </div>
                         <div>
                             <input type="submit" class="btn_01" value="新規登録">
