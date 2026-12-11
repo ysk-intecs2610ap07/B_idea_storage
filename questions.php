@@ -83,7 +83,7 @@ $questions = getQuestionLimit($pageNum, $displayCount);
                         </form>
                     </div>
                     <!--【開始】質問一覧繰り返し表示-->
-                    <?php if (!$questions === null):?>
+                    <?php if (!empty($questions)):?>
                     <?php foreach ($questions as $question): ?>
                         <div class="q_detail frame01" id="q_detail_<?php echo $question['id']; ?>">
                             <!-- 【投稿者】 -->
