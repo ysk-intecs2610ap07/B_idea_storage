@@ -138,10 +138,11 @@
 
 .question_index .popup li a {
     display: block;
-    padding: 0.2em 0.2em;
+    padding: 0.35em 0.3em;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    border-radius: 6px;
 }
 
 .question_index .popup li a:hover {
@@ -149,11 +150,11 @@
 }
 
 .question_index .popup li a span {
-    font-weight: bold;
-    color: #dedede;
+    font-size: 90%;
+    color: #fff;
     display: inline-block;
     background-color: #167D8D;
-    padding: 0.2em 0.5em;
+    padding: 0.25em 0.5em;
     margin-right: 0.7em;
     border-radius: 5px;
 }
