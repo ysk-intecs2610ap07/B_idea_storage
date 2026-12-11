@@ -9,9 +9,14 @@ $viewName = $_POST['viewName'];
 $userId = $_POST['userId'];
 $pass = $_POST['pass'];
 
-//  名前が空欄もしくは本文が空欄の場合、userAdd.phpに移動する
+//  エラー分岐
 if ($viewName == '' || $userId == '' || $pass == '') {
-    // 値１を$errNoにいれる
+    // １：空欄の場合userAddに戻る
+    // ２：すでに登録されているIDとパスワードだったらindexへ
+    // ３：IDに重複があったら登録できずuserAddに戻る
+    // ４：登録完了
+    // ５：表示名、ID、パスワードが１０文字以上だとuserAddに戻る
+    // 　：IDが８文字以下、パスワードが６文字以下でもuserAddに戻る
     $_SESSION['err'] = 1;
     header("Location:userAdd.php");
     exit();
