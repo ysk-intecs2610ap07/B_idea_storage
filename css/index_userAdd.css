@@ -9,9 +9,6 @@
     padding-top: 2em;
     padding-bottom: 2em;
 }
-::placeholder {
-  color: #b6b6b6;
-}
 .form_comment {
     font-size: 95%;
     text-align: center;

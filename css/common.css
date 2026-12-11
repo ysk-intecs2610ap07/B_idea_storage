@@ -94,6 +94,10 @@ dialog.confirm_dialog form:last-of-type {
     padding-top: 1em;
 }
 
+::placeholder {
+  color: #b6b6b6;
+}
+
 /* 確認ダイアログ */
 .confirm_dialog {
     padding: 2em 2em;
