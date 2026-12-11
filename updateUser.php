@@ -37,6 +37,9 @@ try {
     header('Location:changeFinish.php');
     exit();
 } catch (PDOException $e) {
-    exit('エラー：'.$e -> getMessage());
+    $_SESSION['pass'] = $nowPw;
+    $_SESSION['err'] = 2;
+    header('Location:changeNamePass.php');
+    exit();
 }
 ?>
