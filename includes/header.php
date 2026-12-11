@@ -1,9 +1,9 @@
 <?php
+    include('includes/fileName.php'); // ファイル名の取得
     $isLogin = false; // ログイン状態の格納
     $loginStatus = '未ログイン'; // ステータス表示用
     $loginUserName = ''; // ユーザーの表示名
-    // phpファイル名の取得・ログインページとユーザー登録ページでは処理しない
-    $fileName = basename($_SERVER['PHP_SELF']);
+    // ログインページとユーザー登録ページでは処理しない
     if (isset($_SESSION['loginId']) && $fileName !== 'index.php' && $fileName !== 'userAdd.php' && $fileName !== 'confirmationPass.php' && $fileName !== 'changeNamePass.php' && $fileName !== 'changeFinish.php') {
         // ログイン状態のチェック・ステータスの更新・表示名を取得
         if (isset($_SESSION['loginId'])) {

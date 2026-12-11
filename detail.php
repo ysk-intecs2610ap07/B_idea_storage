@@ -32,10 +32,16 @@
     // セッションに questionId をセット
     $_SESSION['questionId'] = $questionId;
 
-    // 質問一覧の何ページ目から来たかを GET から受け取る
+    // 質問一覧の何ページ目から来たかを セッション から受け取る
     $pageNum = null;
+    if (isset($_SESSION['pageNum'])) {
+        $pageNum = intval($_SESSION['pageNum']);
+    }
+
+    // 質問一覧の何ページ目から来たかを GET から受け取る
     if (isset($_GET['pageNum'])) {
         $pageNum = intval($_GET['pageNum']);
+        $_SESSION['pageNum'] = $pageNum; // セッションに格納
     }
 
     // GET で受け取った questionId から 質問情報を取得（連想配列）
@@ -100,7 +106,7 @@
                     </div>
                 </div>
                 <div class="back">
-                    <form action="questions.php<?php if (isset($_GET['questionId'])) {echo '#q_detail_' . $questionId;} ?>" method="GET">
+                    <form action="questions.php<?php if (isset($questionId)) {echo '#q_detail_' . $questionId;} ?>" method="GET">
                         <?php if (isset($pageNum)): ?>
                         <input type="hidden" name="pageNum" value="<?php echo $pageNum; ?>">
                         <?php endif; ?>

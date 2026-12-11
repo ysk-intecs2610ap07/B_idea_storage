@@ -61,11 +61,15 @@ if (!isUser($userId, $userPw) == true) {
                 </div>
                 <div class="first_form">
                     <form action="updateUser.php" method="post">
-                        <div>
+                        <!-- <div>
                             <label for="name">現在の表示名</label>
                             <input type="text" id="nowName" name="nowName"
                                 placeholder="<?php echo $nowName ?>" readonly>
-                        </div>
+                        </div> -->
+                        <dl>
+                            <dt>現在の表示名</dt>
+                            <dd><?php echo $nowName ?></dd>
+                        </dl>
                         <div>
                             <label for="name">新しい表示名</label>
                             <input type="text" id="name" name="name" placeholder="～10文字で記入">
