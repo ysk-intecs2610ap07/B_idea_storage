@@ -64,7 +64,7 @@ if (!isUser($userId, $userPw) == true) {
                         <div>
                             <label for="name">現在の表示名</label>
                             <input type="text" id="nowName" name="nowName"
-                                placeholder=<?php echo $nowName ?> readonly>
+                                placeholder="<?php echo $nowName ?>" readonly>
                         </div>
                         <div>
                             <label for="name">新しい表示名</label>
