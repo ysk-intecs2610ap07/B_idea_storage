@@ -1,5 +1,6 @@
 @charset "utf-8";
 
+/* コンテンツ部分 */
 .question_wrap {
     margin-bottom: 1em;
 }
@@ -49,11 +50,17 @@
     background-color: #FA699E;
 }
 
+.error {
+    font-size: 90%;
+    padding-top: 0.5em;
+    padding-left: 1em;
+}
+
 .question_head>div {
     display: flex;
     justify-content: flex-start;
 }
-
+/* ページャー機能 */
 .pageNavigation {
     width: 100%;
     padding: 1em 1em 0;
@@ -85,12 +92,6 @@
 
 .pageNavigation a:hover {
     background-color: #B9E4E8;
-}
-
-.error {
-    font-size: 90%;
-    padding-top: 0.5em;
-    padding-left: 1em;
 }
 
 /* question_index */
@@ -137,14 +138,14 @@
 
 .question_index .popup li a {
     display: block;
-    padding: 0.2em 0;
+    padding: 0.2em 0.2em;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
 .question_index .popup li a:hover {
-    font-weight: bold;
+    background-color: #ccc;
 }
 
 .question_index .popup li a span {

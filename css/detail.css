@@ -1,64 +1,85 @@
 @charset "utf-8";
+
+/* コンテンツ部 */
+/* 質問部分 */
 .question_wrap {
     margin-bottom: 1em;
 }
+
 .question_wrap h2 {
     text-align: left;
 }
+
 .question_head {
     display: flex;
     justify-content: flex-start;
 }
+
 .q_detail .name {
     font-weight: bold;
     font-size: 110%;
     margin-bottom: 0.3em;
 }
+
 .q_detail .cont {
     font-size: 90%;
     margin-bottom: 0.6em;
 }
+
 .q_detail .date {
     font-size: 80%;
 }
+
+/* 回答部分 */
 .a_detail .name {
     font-weight: bold;
     font-size: 110%;
     margin-bottom: 0.3em;
 }
+
 .a_detail .cont {
     font-size: 90%;
     margin-bottom: 0.6em;
 }
+
 .a_detail .date {
     font-size: 80%;
 }
+
 .a_detail {
     margin-bottom: 1.4em;
 }
+
 .answer_wrap h2 {
     text-align: left;
 }
+
 .answer_wrap {
     width: 94%;
     margin-left: auto;
 }
+
 .textarea_wrap {
     margin-bottom: 2em;
 }
+
 .horizon form:last-of-type {
     margin-left: 1em;
 }
+
 .horizon input[type="submit"] {
     font-size: 80%;
 }
+
 .horizon .delete {
     background-color: #FA699E;
 }
+
 .back {
     display: flex;
     justify-content: flex-end;
 }
+
 .error {
     font-size: 90%;
     padding-top: 0.5em;
