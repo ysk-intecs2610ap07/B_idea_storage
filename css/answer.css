@@ -1,19 +1,24 @@
 @charset "utf-8";
+
 .question_wrap {
     margin-bottom: 1em;
 }
+
 .question_wrap h2 {
     text-align: left;
 }
+
 .q_detail .name {
     font-weight: bold;
     font-size: 110%;
     margin-bottom: 0.3em;
 }
+
 .q_detail .cont {
     font-size: 90%;
     margin-bottom: 0.6em;
 }
+
 .q_detail .date {
     font-size: 80%;
 }
@@ -21,13 +26,16 @@
 .answer_wrap h2 {
     text-align: left;
 }
+
 .answer_wrap {
     width: 94%;
     margin-left: auto;
 }
+
 .textarea_wrap {
     margin-bottom: 2em;
 }
+
 .error {
     padding-left: 1em;
 }

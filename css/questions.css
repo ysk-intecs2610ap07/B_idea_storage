@@ -60,6 +60,7 @@
     display: flex;
     justify-content: flex-start;
 }
+
 /* ページャー機能 */
 .pageNavigation {
     width: 100%;

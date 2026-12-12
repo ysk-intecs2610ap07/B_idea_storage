@@ -32,6 +32,7 @@
         'index.php' => 'ログイン',
         'questionEdit.php' => '質問編集',
         'questionInput.php' => '質問入力',
+        'questions.php' => '質問一覧',
         'userAdd.php' => '利用者登録',
         default => null,
     };

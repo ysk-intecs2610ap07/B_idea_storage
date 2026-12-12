@@ -1,0 +1,15 @@
+@charset "utf-8";
+
+.textarea_wrap {
+    margin-bottom: 2em;
+}
+
+.error {
+    padding-left: 1em;
+}
+
+@media screen and (max-width: 768px) {
+    textarea {
+        height: 20em;
+    }
+}
