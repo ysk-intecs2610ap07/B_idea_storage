@@ -2,7 +2,7 @@
 session_start();  // セッション開始
 
 
-include 'function.php';  // 共通の関数ファイル（道具箱）を読み込む
+include 'includes/function.php';  // 共通の関数ファイル（道具箱）を読み込む
 
 
 // ログインしていない場合はログイン画面へ
@@ -40,38 +40,20 @@ if (isset($_POST['question'])) {
     }
 }
 ?>
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="css/reset.css">
-<link rel="stylesheet" href="css/common.css">
-<link rel="stylesheet" href="css/questionInput.css">
-<title>質問入力画面 | アイデア倉庫</title>
-</head>
-<body>
-    <?php include('includes/header.php'); ?>
-    <main>
-        <div class="content_wrap">
-            <div class="content">
-                <h2>質問を投稿する</h2>
-                <form action="questionInput.php" method="post">
-                    <div class="textarea_wrap">
-                        <textarea name="question" placeholder="ここに質問を入力"><?php echo $question; ?></textarea>
-                    </div>
-                    <input type="submit" value="登録" class="btn_01">
-                    <?php if ($err != ''): ?>
-                    <span class="error"><?php echo $err; ?></span>
-                    <?php endif; ?>
-                </form>
-            </div>
-            <form action="questions.php" method="get" class="back_wrap">
-                <input type="submit" value="戻る" class="btn_02">
-            </form>
+<?php include('includes/header.php'); ?>
+<div class="content">
+    <h2>質問を投稿する</h2>
+    <form action="questionInput.php" method="post">
+        <div class="textarea_wrap">
+            <textarea name="question" placeholder="ここに質問を入力"><?php echo $question; ?></textarea>
         </div>
-    </main>
-    <?php include('includes/footer.php'); ?>
-   </main>
-</body>
-</html>
+        <input type="submit" value="登録" class="btn_01">
+        <?php if ($err != ''): ?>
+        <span class="error"><?php echo $err; ?></span>
+        <?php endif; ?>
+    </form>
+</div>
+<form action="questions.php" method="get" class="back_wrap">
+    <input type="submit" value="戻る" class="btn_02">
+</form>
+<?php include('includes/footer.php'); ?>

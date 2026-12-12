@@ -1,7 +1,7 @@
 <?php
 session_start();  
 
-include "function.php";
+include "includes/function.php";
 
 //セッションにidの値が入ってなかったら（ログインしてなければ）
 if (!isset($_SESSION['loginId'])){
@@ -65,53 +65,36 @@ $question = getQuestionById($questionId);
 
 // 質問に紐づくすべての回答データを別関数から取得
 $answers = getAnswersByQuestionId($questionId);
-
+$questionDate = $question['date'];
 ?>
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="css/reset.css">
-<link rel="stylesheet" href="css/common.css">
-<link rel="stylesheet" href="css/answer.css">
-<title>回答入力画面 | アイデア倉庫</title>
-</head>
-<body>
-  <?php include('includes/header.php'); ?>
-  <main>
-    <div class="content_wrap">
-      <div class="content">
-        <div class="question_wrap">
-          <h2>質問</h2>
-          <div class="q_detail frame01">
-            <div class="name"><?php echo nl2br ($question['name']); ?></div>
-            <div class="cont"><?php echo nl2br ($question['question']); ?></div>
-            <div class="date"><?php echo nl2br ($question['date']); ?></div>
-          </div>
-        </div>
-        <div class="answer_wrap">
-          <h2>回答を入力</h2>
-          <form action="answer.php" method="post">
-            <div class="textarea_wrap">
-              <textarea name="answer" class="form-control" rows="5" placeholder="ここに回答を入力"></textarea>
-            </div>
-            <input type="hidden" name="questionId" value="<?php echo $question['id']; ?>">
-            <input type="submit" value="登録" class="btn_01">
-
-            <!-- $errors にメッセージがある場合、更新ボタンの右側に赤字で表示 -->
-            <?php if (!empty($errors)): ?>
-            <span class="error"><?php echo $errors[0]; ?></span>
-            <?php endif; ?>
-          </form>
-        </div>
-      </div>
-      <form action="detail.php" method="get" class="back_wrap">
-        <input type="hidden" name="questionId" value="<?php echo $question['id']; ?>">
-        <input type="submit" class="btn_02" value="戻る">
-      </form>
+<?php include('includes/header.php'); ?>
+<div class="content">
+  <div class="question_wrap">
+    <h2>質問</h2>
+    <div class="q_detail frame01">
+      <div class="name"><?php echo $question['name']; ?></div>
+      <div class="cont"><?php echo nl2br ($question['question']); ?></div>
+      <div class="date"><?php echo date('Y/m/d H:i', strtotime($questionDate)); ?></div>
     </div>
-  </main>
-  <?php include('includes/footer.php'); ?>
-</body>
-</html>
+  </div>
+  <div class="answer_wrap">
+    <h2>回答を入力</h2>
+    <form action="answer.php" method="post">
+      <div class="textarea_wrap">
+        <textarea name="answer" class="form-control" rows="5" placeholder="ここに回答を入力"></textarea>
+      </div>
+      <input type="hidden" name="questionId" value="<?php echo $question['id']; ?>">
+      <input type="submit" value="登録" class="btn_01">
+
+      <!-- $errors にメッセージがある場合、更新ボタンの右側に赤字で表示 -->
+      <?php if (!empty($errors)): ?>
+      <span class="error"><?php echo $errors[0]; ?></span>
+      <?php endif; ?>
+    </form>
+  </div>
+</div>
+<form action="detail.php" method="get" class="back_wrap">
+  <input type="hidden" name="questionId" value="<?php echo $question['id']; ?>">
+  <input type="submit" class="btn_02" value="戻る">
+</form>
+<?php include('includes/footer.php'); ?>
