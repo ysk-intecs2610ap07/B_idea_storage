@@ -2,7 +2,7 @@
 session_start();  // セッション開始
 
 // 関数ファイルの呼び出し
-include "function.php";
+include "includes/function.php";
 
 // POSTで受け取った値を変数に格納
 $nowPw = $_POST['nowPw']?? null;
