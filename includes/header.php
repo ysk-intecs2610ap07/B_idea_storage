@@ -63,7 +63,7 @@
                         <div class="index_list">
                             <ul>
                                 <?php foreach ($questions as $question): ?>
-                                <li><a href="<?php echo '#q_detail_' . $question['id']; ?>"><?php echo '<span>' . $question['name'] . '</span>' . $question['question']; ?></a></li>
+                                <li><a href="<?php echo '#q_detail_' . hsc($question['id']); ?>"><?php echo '<span>' . hsc($question['name']) . '</span>' . hsc($question['question']); ?></a></li>
                                 <?php endforeach; ?>
                             </ul>
                         </div>
@@ -79,7 +79,7 @@
                     <div class="popup"> <!-- ポップアップ本体 -->
                         <div class="status_wrap">
                             <?php if ($isLogin === true): ?>
-                            <div class="login_name"><?php echo $loginUserName; ?>&nbsp;様</div>
+                            <div class="login_name"><?php echo hsc($loginUserName); ?>&nbsp;様</div>
                             <?php endif; ?>
                             <div class="status">ステータス：<?php echo $loginStatus; ?></div>
                         </div>

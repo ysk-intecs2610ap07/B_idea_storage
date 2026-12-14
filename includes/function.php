@@ -418,4 +418,10 @@
             return false;
         }
     }
+
+    // htmlspecialchars をかませる
+    function hsc($txt) {
+        $txt = htmlspecialchars($txt, ENT_QUOTES, 'UTF-8');
+        return $txt;
+    }
 ?>

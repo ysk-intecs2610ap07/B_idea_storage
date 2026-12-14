@@ -68,20 +68,20 @@
             <?php if (!empty($question)):
                 $questionDate = $question['date'];
             ?>
-            <div class="name"><?php echo $question['name']; ?></div>
-            <div class="cont"><?php echo nl2br($question['question']); ?></div>
-            <div class="date"><?php echo date('Y/m/d H:i', strtotime($questionDate)); ?></div>
+            <div class="name"><?php echo hsc($question['name']); ?></div>
+            <div class="cont"><?php echo nl2br(hsc($question['question'])); ?></div>
+            <div class="date"><?php echo hsc(date('Y/m/d H:i', strtotime($questionDate))); ?></div>
             <div class="horizon">
                 <form action="answer.php" method="GET">
                     <!-- 回答ボタン -->
-                    <input type="hidden" name="questionId" value="<?php echo $questionId; ?>">
+                    <input type="hidden" name="questionId" value="<?php echo hsc($questionId); ?>">
                     <input type="hidden" name="page" value="answer.php">
                     <input type="submit" value="回答" class="btn_01">
                 </form>
                 <?php if (empty($answers) && $userId === $question['userId']): ?>
                 <form action="questionEdit.php" method="GET">
                     <!-- 編集ボタン -->
-                    <input type="hidden" name="questionId" value="<?php echo $questionId; ?>">
+                    <input type="hidden" name="questionId" value="<?php echo hsc($questionId); ?>">
                     <input type="hidden" name="page" value="questionEdit.php">
                     <input type="submit" value="編集" class="btn_01 edit">
                 </form>
@@ -93,9 +93,9 @@
         </div>
     </div>
     <div class="back">
-        <form action="questions.php<?php if (isset($questionId)) {echo '#q_detail_' . $questionId;} ?>" method="GET">
+        <form action="questions.php<?php if (isset($questionId)) {echo '#q_detail_' . hsc($questionId);} ?>" method="GET">
             <?php if (isset($pageNum)): ?>
-            <input type="hidden" name="pageNum" value="<?php echo $pageNum; ?>">
+            <input type="hidden" name="pageNum" value="<?php echo hsc($pageNum); ?>">
             <?php endif; ?>
             <input type="submit" value="質問一覧へ戻る" class="btn_01">
         </form>
@@ -110,17 +110,17 @@
             $answerDate = $answer['date'];
         ?>
         <div class="a_detail frame01">
-            <div class="name"><?php echo $answer['name']; ?></div>
-            <div class="cont"><?php echo nl2br($answer['answer']); ?></div>
-            <div class="date"><?php echo date('Y/m/d H:i', strtotime($answerDate)); ?></div>
+            <div class="name"><?php echo hsc($answer['name']); ?></div>
+            <div class="cont"><?php echo nl2br(hsc($answer['answer'])); ?></div>
+            <div class="date"><?php echo hsc(date('Y/m/d H:i', strtotime($answerDate))); ?></div>
             <?php if ($userId === $answer['userId']): ?>
             <div class="horizon">
-                <?php $aId = $answer['id'] ?>
+                <?php $aId = hsc($answer['id']) ?>
                 <button class="btn_confirm" type="button" onclick="document.getElementById('confirm_<?php echo $aId; ?>').showModal()">削除</button>
                 <dialog id="confirm_<?php echo $aId; ?>" class="confirm_dialog">
                     <p>本当に削除しますか？</p>
                     <form action="detail.php" method="POST">
-                        <input type="hidden" name="questionId" value="<?php echo $question['id']; ?>">
+                        <input type="hidden" name="questionId" value="<?php echo hsc($question['id']); ?>">
                         <input type="hidden" name="answerId" value="<?php echo $aId; ?>">
                         <button class="btn_confirm" type="button" onclick="document.getElementById('confirm_<?php echo $aId; ?>').close()">いいえ</button>
                         <input type="submit" value="削除" class="btn_01 delete">
