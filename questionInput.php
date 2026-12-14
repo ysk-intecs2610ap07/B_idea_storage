@@ -27,7 +27,7 @@ if (isset($_POST['question'])) {
     if ($question == '') {
         $err = '質問を入力してください';
     } elseif (mb_strlen($question) > 256) {
-        $err = '登録できません';
+        $err = '文字数オーバーで登録に失敗しました。（256文字以下に収めてください）';
     } else {
         // 道具箱の関数で質問を登録する
         if (addQuestion($userId, $question)) {
