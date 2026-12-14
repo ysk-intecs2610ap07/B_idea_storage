@@ -24,6 +24,7 @@
 .q_detail .cont {
     font-size: 90%;
     margin-bottom: 0.6em;
+    word-break: break-all;
 }
 
 .q_detail .date {
@@ -40,6 +41,7 @@
 .a_detail .cont {
     font-size: 90%;
     margin-bottom: 0.6em;
+    word-break: break-all;
 }
 
 .a_detail .date {
