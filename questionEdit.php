@@ -67,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       header('Location: detail.php?questionId=' . urlencode((string)$postQuestionId));
       exit();
     } else {
-      $errors[] = '文字数オーバーで更新に失敗しました。（256文字以下に収めてください）';
+      $errors[] = '文字数オーバーです。（256文字以下に収めてください）';
       $question = $originalQuestion;
     }
   }

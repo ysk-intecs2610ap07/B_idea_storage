@@ -25,9 +25,9 @@ if (isset($_POST['question'])) {
  $userId = getUserId($_SESSION['loginId']);
     // 入力チェック：空の場合は登録しない
     if ($question == '') {
-        $err = '質問を入力してください';
+        $err = 'テキストエリアが空白です。内容を入力してください。';
     } elseif (mb_strlen($question) > 256) {
-        $err = '文字数オーバーで登録に失敗しました。（256文字以下に収めてください）';
+        $err = '文字数オーバーです。（256文字以下に収めてください）';
     } else {
         // 道具箱の関数で質問を登録する
         if (addQuestion($userId, $question)) {
