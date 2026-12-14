@@ -72,9 +72,9 @@ $questionDate = $question['date'];
   <div class="question_wrap">
     <h2>質問</h2>
     <div class="q_detail frame01">
-      <div class="name"><?php echo $question['name']; ?></div>
-      <div class="cont"><?php echo nl2br ($question['question']); ?></div>
-      <div class="date"><?php echo date('Y/m/d H:i', strtotime($questionDate)); ?></div>
+      <div class="name"><?php echo hsc($question['name']); ?></div>
+      <div class="cont"><?php echo nl2br(hsc($question['question'])); ?></div>
+      <div class="date"><?php echo hsc(date('Y/m/d H:i', strtotime($questionDate))); ?></div>
     </div>
   </div>
   <div class="answer_wrap">
@@ -83,7 +83,7 @@ $questionDate = $question['date'];
       <div class="textarea_wrap">
         <textarea name="answer" class="form-control" rows="5" placeholder="ここに回答を入力"></textarea>
       </div>
-      <input type="hidden" name="questionId" value="<?php echo $question['id']; ?>">
+      <input type="hidden" name="questionId" value="<?php echo hsc($question['id']); ?>">
       <input type="submit" value="登録" class="btn_01">
 
       <!-- $errors にメッセージがある場合、更新ボタンの右側に赤字で表示 -->
@@ -94,7 +94,7 @@ $questionDate = $question['date'];
   </div>
 </div>
 <form action="detail.php" method="get" class="back_wrap">
-  <input type="hidden" name="questionId" value="<?php echo $question['id']; ?>">
+  <input type="hidden" name="questionId" value="<?php echo hsc($question['id']); ?>">
   <input type="submit" class="btn_02" value="戻る">
 </form>
 <?php include('includes/footer.php'); ?>
