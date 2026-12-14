@@ -44,8 +44,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="css/reset.css">
-<link rel="stylesheet" href="css/common.css?20261212">
-<link rel="stylesheet" href="css/<?php echo $cssFile; ?>?20261212">
+<link rel="stylesheet" href="css/common.css?20261214">
+<link rel="stylesheet" href="css/<?php echo $cssFile; ?>?20261214">
 <title><?php echo $title; ?></title>
 </head>
 <body>
