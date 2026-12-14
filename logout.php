@@ -7,6 +7,5 @@ if (isset($_SESSION['loginId'])) {
     unset($_SESSION['loginId']);
 }
 // ログイン画面に遷移
-$_SESSION['logout'] = "ログアウトしました";
-header('Location:index.php');
+header('Location:questions.php');
 exit;
