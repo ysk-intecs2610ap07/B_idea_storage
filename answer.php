@@ -54,7 +54,7 @@ if (isset($_POST['answer'])) {
         header('Location: detail.php?questionId=' . $questionId);
         exit();
         } else {
-        $errors[] = '文字数が多すぎます。256字以下で入力してください。';
+        $errors[] = '文字数オーバーです。（256文字以下に収めてください）';
       }
     }
   }
