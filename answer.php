@@ -54,7 +54,7 @@ if (isset($_POST['answer'])) {
         header('Location: detail.php?questionId=' . $questionId);
         exit();
         } else {
-        $errors[] = '登録に失敗しました';
+        $errors[] = '文字数が多すぎます。255字以下で入力してください。';
       }
     }
   }
