@@ -6,6 +6,8 @@
         //   セッション開始
         session_start();
         //   エラー文の表示判定
+        var_dump($_SESSION['err']);
+
         if (!isset($_SESSION['err'])) {
             echo "";
         } elseif ($_SESSION['err'] == 1) {

@@ -10,7 +10,7 @@ $userId = $_POST['userId'];
 $pass = $_POST['pass'];
 
 //  エラー分岐
-if (isBlank($viewName)  || isBlank($userId) || isBlank($pass) == '')
+if (isBlank($viewName)  || isBlank($userId) || isBlank($pass))
     {
     // １：空欄の場合userAddに戻る
     // ２：すでに登録されているIDとパスワードだったらindexへ
@@ -35,5 +35,6 @@ if (isBlank($viewName)  || isBlank($userId) || isBlank($pass) == '')
     exit;
 } else {
     $_SESSION['err'] = 4;
-}
 header("Location:index.php");
+exit();
+}
