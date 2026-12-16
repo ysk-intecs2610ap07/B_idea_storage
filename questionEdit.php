@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $errors[] = '編集は投稿者本人のみ実行できます。';
   } elseif ($answeredCheck !== false) {
     $errors[] = 'すでに回答がついている質問は編集できません。';
-  } elseif (trim(mb_convert_kana($question, 's', 'UTF-8')) === '') {
+  } elseif (isBlank($question)) {
     $errors[] = 'テキストエリアが空白です。内容を入力してください。';
   }
 
