@@ -44,7 +44,7 @@ $questions = getQuestionLimit($pageNum, $displayCount);
         <div class="question_head">
             <div>
                 <h2>質問一覧</h2>
-                <?php
+            <?php
                 //エラーメッセージ(削除処理失敗)
                 if ($delete_question === false) {
                     echo hsc('<div class="error">');
@@ -59,7 +59,7 @@ $questions = getQuestionLimit($pageNum, $displayCount);
                     echo hsc($err);
                     echo hsc('</div>');
                 }
-                ?>
+            ?>
             </div>
             <!--質問ボタン |B ページ page hidden |B 質問 '' submit |B 質問入力画面 questionInput.php GET-->
             <form action=questionInput.php method="GET">
@@ -68,33 +68,46 @@ $questions = getQuestionLimit($pageNum, $displayCount);
             </form>
         </div>
         <!--【開始】質問一覧繰り返し表示-->
-        <?php if (!empty($questions)):?>
-        <?php foreach ($questions as $question): ?>
+        <?php if (!empty($questions)): ?>
+            <?php foreach ($questions as $question): ?>
             <div class="q_detail frame01" id="q_detail_<?php echo hsc($question['id']); ?>">
                 <!-- 【投稿者】 -->
-                <div class="name"><?php echo hsc($question['name']); ?></div>
+                <div class="name">
+                <?php 
+                    echo hsc($question['name']);
+                ?>
+                </div>
                 <!-- 【質問文】 -->
-                <div class="cont"><?php 
-                $question_text = $question['question'];
-                $question_text = mb_substr($question_text, 0, 100, "UTF-8");
-                echo nl2br(hsc($question_text));
-                if(mb_strlen($question_text,'UTF-8') === 100){
-                    echo hsc("...");
-                }
-                // echo nl2br(hsc($question['question'])); 
-                ?></div>
+                <div class="cont">
+                <?php
+                    $question_text = $question['question'];
+                    $question_text = mb_substr($question_text, 0, 100, "UTF-8");
+                    echo nl2br(hsc($question_text));
+                    if (mb_strlen($question_text, 'UTF-8') === 100) {
+                        echo hsc("...");
+                    }
+                    // echo nl2br(hsc($question['question'])); 
+                ?>
+                </div>
                 <!--【日付】-->
-                <div class="date"><?php $questionDate = $question['date'];
-                                    echo hsc(date('Y/m/d H:i', strtotime($questionDate))); ?></div>
+                <div class="date">
+                <?php 
+                    $questionDate = $question['date'];
+                    echo hsc(date('Y/m/d H:i', strtotime($questionDate)));
+                ?>
+                </div>
                 <div class="horizon">
                     <!--【回答件数】-->
-                <div><?php $questionId = hsc($question['id']);
+                    <div>
+                    <?php 
+                        $questionId = hsc($question['id']);
                         $answer = getAnswers($questionId);
                         $answer_counter = count($answer);
-                        if($answer_counter >= 1){
-                            echo hsc($answer_counter ."件の回答");
+                        if ($answer_counter >= 1) {
+                            echo hsc($answer_counter . "件の回答");
                         }
-                        ?></div>
+                    ?>
+                    </div>
                     <!--詳細ボタン |D 質問ID questionId hidden |D 詳細 '' submit |D 質問詳細画面 detail.php GET-->
                     <form action="detail.php" method="GET">
                         <input type="hidden" name="questionId" value="<?php echo hsc($questionId); ?>">
@@ -116,9 +129,9 @@ $questions = getQuestionLimit($pageNum, $displayCount);
                     </dialog>
                 </div>
             </div>
-        <?php endforeach; ?>
+            <?php endforeach; ?>
         <?php else: ?>
-        <div class="q_detail">表示する質問がありません。</div>
+            <div class="q_detail">表示する質問がありません。</div>
         <?php endif; ?>
         <!--【終了】質問一覧繰り返し表示-->
     </div>
