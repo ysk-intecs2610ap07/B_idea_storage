@@ -8,11 +8,11 @@ $questionText = $_GET['question'] ?? '';
 $page = $_GET['page'] ?? '';
 
 
-  if(!isset($_SESSION['loginId'])){
-    $_SESSION['page'] = $page;
-    header('Location:index.php');
-    exit();
-  }
+if (!isset($_SESSION['loginId'])) {
+  $_SESSION['page'] = $page;
+  header('Location:index.php');
+  exit();
+}
 
 
 //var_dump([$PostQuestionId],
@@ -36,8 +36,8 @@ $loginIdCheck = getUserId($loginId);
 
 $answeredCheck = getAnswersByQuestionId($questionId);
 
-if(!empty($questionData)){
-    $userIdCheck = $questionData['userId']; 
+if (!empty($questionData)) {
+  $userIdCheck = $questionData['userId'];
 }
 
 $errors = [];
@@ -75,18 +75,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 <?php include('includes/header.php'); ?>
 <div class="content">
-    <h2>質問を編集する</h2>
-    <form action="" method = "post">
-        <div class="textarea_wrap">
-          <textarea name="question" placeholder="ここに質問を入力"><?= htmlspecialchars((string)$question, ENT_QUOTES, 'UTF-8') ?></textarea>
-        </div>
-        <input type="submit" value="更新" class="btn_01">
-        <?php if (!empty($errors)): ?>
-        <span class="error"><?= implode(' / ', $errors) ?></span>
-        <?php endif; ?>
-    </form>
+  <h2>質問を編集する</h2>
+  <form action="" method="post">
+    <div class="textarea_wrap">
+      <textarea name="question" placeholder="ここに質問を入力"><?= htmlspecialchars((string)$question, ENT_QUOTES, 'UTF-8') ?></textarea>
+    </div>
+    <input type="submit" value="更新" class="btn_01">
+    <?php if (!empty($errors)): ?>
+      <span class="error"><?= implode(' / ', $errors) ?></span>
+    <?php endif; ?>
+  </form>
 </div>
-<form action="detail.php" class="back_wrap" method = "get">
-    <input type="submit" value="戻る" class="btn_02">
+<form action="detail.php" class="back_wrap" method="get">
+  <input type="submit" value="戻る" class="btn_02">
 </form>
 <?php include('includes/footer.php'); ?>
