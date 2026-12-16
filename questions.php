@@ -47,17 +47,17 @@ $questions = getQuestionLimit($pageNum, $displayCount);
                 <?php
                 //エラーメッセージ(削除処理失敗)
                 if ($delete_question === false) {
-                    echo '<div class="error">';
+                    echo hsc('<div class="error">');
                     $err = "質問が削除できませんでした。";
-                    echo $err;
-                    echo '</div>';
+                    echo hsc($err);
+                    echo hsc('</div>');
                 }
                 //エラーメッセージ(削除成功)
                 if ($delete_question === true) {
-                    echo '<div class="error">';
+                    echo hsc('<div class="error">');
                     $err = "質問が削除されました。";
-                    echo $err;
-                    echo '</div>';
+                    echo hsc($err);
+                    echo hsc('</div>');
                 }
                 ?>
             </div>
@@ -70,47 +70,47 @@ $questions = getQuestionLimit($pageNum, $displayCount);
         <!--【開始】質問一覧繰り返し表示-->
         <?php if (!empty($questions)):?>
         <?php foreach ($questions as $question): ?>
-            <div class="q_detail frame01" id="q_detail_<?php echo $question['id']; ?>">
+            <div class="q_detail frame01" id="q_detail_<?php echo hsc($question['id']); ?>">
                 <!-- 【投稿者】 -->
-                <div class="name"><?php echo $question['name']; ?></div>
+                <div class="name"><?php echo hsc($question['name']); ?></div>
                 <!-- 【質問文】 -->
                 <div class="cont"><?php 
                 $question_text = $question['question'];
                 $question_text = mb_substr($question_text, 0, 100, "UTF-8");
-                echo nl2br($question_text);
+                echo nl2br(hsc($question_text));
                 if(mb_strlen($question_text,'UTF-8') === 100){
-                    echo "...";
+                    echo hsc("...");
                 }
-                // echo nl2br($question['question']); 
+                // echo nl2br(hsc($question['question'])); 
                 ?></div>
                 <!--【日付】-->
                 <div class="date"><?php $questionDate = $question['date'];
-                                    echo date('Y/m/d H:i', strtotime($questionDate)); ?></div>
+                                    echo hsc(date('Y/m/d H:i', strtotime($questionDate))); ?></div>
                 <div class="horizon">
                     <!--【回答件数】-->
-                <div><?php $questionId = $question['id'];
+                <div><?php $questionId = hsc($question['id']);
                         $answer = getAnswers($questionId);
                         $answer_counter = count($answer);
                         if($answer_counter >= 1){
-                            echo $answer_counter ."件の回答";
+                            echo hsc($answer_counter ."件の回答");
                         }
                         ?></div>
                     <!--詳細ボタン |D 質問ID questionId hidden |D 詳細 '' submit |D 質問詳細画面 detail.php GET-->
                     <form action="detail.php" method="GET">
-                        <input type="hidden" name="questionId" value="<?php echo $question['id']; ?>">
-                        <input type="hidden" name="pageNum" value="<?php echo $pageNum; ?>">
+                        <input type="hidden" name="questionId" value="<?php echo hsc($questionId); ?>">
+                        <input type="hidden" name="pageNum" value="<?php echo hsc($pageNum); ?>">
                         <input type="submit" value="詳細" class="btn_01">
                     </form>
                     <!--削除ボタン |E 質問ID questionId hidden |E 削除 delete submit |E 質問一覧画面 questions.php POST-->
                     <?php $qId = $question['id'] ?>
                     <?php if ($userID === $question['userId']): ?>
-                        <button class="btn_confirm" type="button" onclick="document.getElementById('confirm_<?php echo $qId; ?>').showModal()">削除</button>
+                        <button class="btn_confirm" type="button" onclick="document.getElementById('confirm_<?php echo hsc($qId); ?>').showModal()">削除</button>
                     <?php endif; ?>
-                    <dialog id="confirm_<?php echo $qId; ?>" class="confirm_dialog">
+                    <dialog id="confirm_<?php echo hsc($qId); ?>" class="confirm_dialog">
                         <p>本当に削除しますか？</p>
                         <form action="questions.php" method="POST">
-                            <input type="hidden" name="questionId" value="<?php echo $question['id']; ?>">
-                            <button class="btn_confirm" type="button" onclick="document.getElementById('confirm_<?php echo $qId; ?>').close()">いいえ</button>
+                            <input type="hidden" name="questionId" value="<?php echo hsc($questionId); ?>">
+                            <button class="btn_confirm" type="button" onclick="document.getElementById('confirm_<?php echo hsc($qId); ?>').close()">いいえ</button>
                             <input type="submit" value="削除" class="btn_01 delete">
                         </form>
                     </dialog>
