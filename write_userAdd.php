@@ -10,7 +10,8 @@ $userId = $_POST['userId'];
 $pass = $_POST['pass'];
 
 //  エラー分岐
-if ($viewName == '' || $userId == '' || $pass == '') {
+if (isBlank($viewName)  || isBlank($userId) || isBlank($pass) == '')
+    {
     // １：空欄の場合userAddに戻る
     // ２：すでに登録されているIDとパスワードだったらindexへ
     // ３：IDに重複があったら登録できずuserAddに戻る
