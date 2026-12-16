@@ -425,7 +425,7 @@
         return $txt;
     }
 
-        // 値が空文字列かどうかを判定
+    // 値が空文字列かどうかを判定
     function isBlank(string $value,string $encoding = 'UTF-8'): bool {
     return trim(mb_convert_kana($value, 's', 'UTF-8')) === '';
 }
